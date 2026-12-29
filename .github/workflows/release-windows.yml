@@ -86,23 +86,70 @@ jobs:
               Remove-Item -LiteralPath $_.FullName -Force
             }
 
+          Write-Host "=== 10 rutas relativas más largas ==="
+          Get-ChildItem staging -Recurse -File -Force |
+            ForEach-Object {
+              [pscustomobject]@{ Largo = $_.FullName.Substring($raiz.Length).TrimStart('\').Length; Ruta = $_.FullName.Substring($raiz.Length) }
+            } | Sort-Object Largo -Descending | Select-Object -First 10 |
+            ForEach-Object { Write-Host ("LARGO " + $_.Largo + ": " + $_.Ruta) }
+
+          Write-Host "=== Nombres reservados de Windows ==="
+          $reservados = '^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$'
+          Get-ChildItem staging -Recurse -Force |
+            Where-Object { $_.Name -match $reservados } |
+            ForEach-Object { Write-Host ("RESERVADO: " + $_.FullName.Substring($raiz.Length)) }
+
           Write-Host "=== Nombres problemáticos restantes ==="
-          $malos = Get-ChildItem staging -Recurse -Force | Where-Object {
+          Get-ChildItem staging -Recurse -Force | Where-Object {
             $_.Name -match '[^A-Za-z0-9 ._\-\(\)\+,=@]' -or $_.Name -match '[. ]$'
-          }
-          if ($malos) {
-            $malos | ForEach-Object { Write-Host ("SOSPECHOSO: " + $_.FullName.Substring($raiz.Length)) }
-          } else {
-            Write-Host "Ninguno encontrado."
-          }
+          } | ForEach-Object { Write-Host ("SOSPECHOSO: " + $_.FullName.Substring($raiz.Length)) }
 
           $mk = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe |
                  Where-Object FullName -like '*x64*' | Select-Object -First 1).FullName
-          $stagingDir = (Resolve-Path staging).Path
           $msixOut = Join-Path (Resolve-Path dist).Path 'yoltech-1.0.0-x64.msix'
-          & $mk pack /v /d "$stagingDir" /p "$msixOut" /o
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $mk pack /v /d "$raiz" /p "$msixOut" /o
+          $codigo = $LASTEXITCODE
 
+          if ($codigo -ne 0) {
+            Write-Host "=== BISECCIÓN: buscando el archivo que falla ==="
+            $tmp = Join-Path $env:RUNNER_TEMP 'b'
+            $prueba = Join-Path $env:RUNNER_TEMP 'prueba.msix'
+            $manifiesto = Join-Path $raiz 'AppxManifest.xml'
+
+            function Probar($elementos) {
+              if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force }
+              New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+              Copy-Item -LiteralPath $manifiesto -Destination $tmp
+              foreach ($el in $elementos) {
+                $rel = $el.FullName.Substring($raiz.Length).TrimStart('\')
+                $dst = Join-Path $tmp $rel
+                New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
+                Copy-Item -LiteralPath $el.FullName -Destination $dst -Recurse -Force
+              }
+              & $mk pack /nv /d $tmp /p $prueba /o *> $null
+              return ($LASTEXITCODE -eq 0)
+            }
+
+            function Buscar($dir) {
+              $hijos = @(Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -ne 'AppxManifest.xml' })
+              $archivos = @($hijos | Where-Object { -not $_.PSIsContainer })
+              $carpetas = @($hijos | Where-Object { $_.PSIsContainer })
+              if ($archivos.Count -gt 0 -and -not (Probar $archivos)) {
+                foreach ($a in $archivos) {
+                  if (-not (Probar @($a))) { Write-Host ("FALLA: " + $a.FullName.Substring($raiz.Length)) }
+                }
+              }
+              foreach ($c in $carpetas) {
+                if (-not (Probar @($c))) { Buscar $c.FullName }
+              }
+            }
+
+            Buscar $raiz
+            Write-Host "=== FIN DE LA BISECCIÓN ==="
+            exit $codigo
+          }
+
+          
       - name: Tarball del código fuente de la misma etiqueta
         run: git archive --format=tar.gz -o dist/yoltech-source.tar.gz HEAD
 
