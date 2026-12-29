@@ -72,7 +72,7 @@ jobs:
           Copy-Item empaquetado/msix/AppxManifest.xml staging/
           $mk = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe |
                  Where-Object FullName -like '*x64*' | Select-Object -First 1).FullName
-          & $mk pack /d staging /p dist/yoltech-1.0.0-x64.msix /o
+          & $mk pack /d staging /p dist\yoltech-1.0.0-x64.msix /o
 
       - name: Tarball del código fuente de la misma etiqueta
         run: git archive --format=tar.gz -o dist/yoltech-source.tar.gz HEAD
