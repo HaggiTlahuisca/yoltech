@@ -70,11 +70,29 @@ jobs:
         run: |
           Copy-Item -Recurse dist/yoltech staging/yoltech
           Copy-Item empaquetado/msix/AppxManifest.xml staging/
+
+          Get-ChildItem staging -Recurse -Directory -Filter '__pycache__' |
+            Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          Get-ChildItem staging -Recurse -File -Include '*.pyc','*.pyo' |
+            Remove-Item -Force -ErrorAction SilentlyContinue
+
+          Write-Host "=== Archivos con nombres problemáticos ==="
+          $raiz = (Resolve-Path staging).Path
+          $malos = Get-ChildItem staging -Recurse -Force | Where-Object {
+            $_.Name -match '[^A-Za-z0-9 ._\-\(\)\+,=@]' -or $_.Name -match '[. ]$'
+          }
+          if ($malos) {
+            $malos | ForEach-Object { Write-Host ("SOSPECHOSO: " + $_.FullName.Substring($raiz.Length)) }
+          } else {
+            Write-Host "Ninguno encontrado."
+          }
+
           $mk = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe |
                  Where-Object FullName -like '*x64*' | Select-Object -First 1).FullName
           $stagingDir = (Resolve-Path staging).Path
           $msixOut = Join-Path (Resolve-Path dist).Path 'yoltech-1.0.0-x64.msix'
           & $mk pack /v /d "$stagingDir" /p "$msixOut" /o
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Tarball del código fuente de la misma etiqueta
         run: git archive --format=tar.gz -o dist/yoltech-source.tar.gz HEAD
