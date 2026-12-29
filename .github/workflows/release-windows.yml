@@ -65,7 +65,7 @@ jobs:
           choco install innosetup -y --no-progress
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" empaquetado/inno/yoltech.iss
 
-            - name: MSIX (sin firma; la Store lo firma)
+      - name: MSIX (sin firma; la Store lo firma)
         shell: pwsh
         run: |
           Copy-Item -Recurse dist/yoltech staging/yoltech
