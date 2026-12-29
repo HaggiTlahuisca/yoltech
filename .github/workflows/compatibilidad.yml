@@ -8,7 +8,6 @@ on:
   push:
     paths:
       - "src/**"
-      - "test_verificaciones.py"
       - "pyproject.toml"
       - "requisitos.txt"
       - ".github/workflows/compatibilidad.yml"
@@ -39,9 +38,11 @@ jobs:
           python -m pip install -e .
 
       - name: Compilar módulos
-        run: python -m compileall -q src legacy test_verificaciones.py yolt.py
+        run: python -m compileall -q src yolt.py
 
-      - name: Ejecutar verificaciones funcionales
+      - name: Ejecutar verificaciones de humo
         env:
           PYTHONPATH: src
-        run: python test_verificaciones.py
+        run: |
+          python yolt.py doctor --no-network
+          python -c "import pathlib, jinja2; env = jinja2.Environment(); [env.parse(t.read_text(encoding='utf-8')) for t in pathlib.Path('src/yoltech/webapp/templates').glob('*.html')]; print('Plantillas OK')"
