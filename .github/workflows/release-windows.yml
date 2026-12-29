@@ -1,0 +1,253 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+name: release-windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requisitos-bloqueados.txt
+
+      - name: Instalar dependencias bloqueadas y PyInstaller
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requisitos-bloqueados.txt
+          python -m pip install pyinstaller "reuse[charset-normalizer]"
+
+      - name: Regenerar licencias y SBOM
+        run: python herramientas/auditar_licencias.py
+
+      - name: Descargar textos de licencia y verificar REUSE
+        run: |
+          reuse download --all
+          reuse lint
+
+      - name: Generar iconos MSIX e ícono multitamaño (.ico)
+        run: python empaquetado/generar_assets_msix.py staging/Assets
+
+      - name: Construir ejecutable (onedir)
+        run: pyinstaller empaquetado/yoltech.spec --noconfirm
+
+      - name: Prueba de humo
+        run: dist/yoltech/yolt.exe doctor --no-network
+
+      - name: Guardar compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: compilado
+          path: |
+            dist
+            staging/Assets
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Guardar SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: licencias/SBOM.cdx.json
+          retention-days: 7
+          if-no-files-found: error
+
+  instaladores:
+    needs: compilar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperar compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: compilado
+          path: .
+
+      - name: Empaquetar ZIP + SHA-256
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          if (-not $v -or $v -eq 'main') { $v = '1.0.0' }
+          Compress-Archive -Path dist/yoltech -DestinationPath "dist/yoltech-$v-win-x64.zip"
+          (Get-FileHash "dist/yoltech-$v-win-x64.zip" -Algorithm SHA256).Hash.ToLower() |
+            Set-Content "dist/yoltech-$v-win-x64.zip.sha256"
+
+      - name: Instalador Inno Setup (sin firma)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" empaquetado/inno/yoltech.iss
+
+      - name: Guardar instaladores
+        uses: actions/upload-artifact@v4
+        with:
+          name: instaladores
+          path: |
+            dist/yoltech-*-win-x64.zip
+            dist/yoltech-*-win-x64.zip.sha256
+            dist/yoltech-*-setup-x64.exe
+          retention-days: 7
+          if-no-files-found: error
+
+    msix:
+    needs: compilar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperar compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: compilado
+          path: .
+
+      - name: MSIX (sin firma; la Store lo firma)
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse dist/yoltech staging/yoltech
+          Copy-Item empaquetado/msix/AppxManifest.xml staging/
+
+          Get-ChildItem staging -Recurse -Directory -Filter '__pycache__' |
+            Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          Get-ChildItem staging -Recurse -File -Include '*.pyc','*.pyo' |
+            Remove-Item -Force -ErrorAction SilentlyContinue
+
+          $raiz = (Resolve-Path staging).Path
+          $interno = Join-Path $raiz 'yoltech\_internal'
+
+          Write-Host "=== Eliminando elementos reservados de OPC ==="
+          Get-ChildItem -LiteralPath $interno -Recurse -Directory -Force |
+            Where-Object { $_.Name -eq '_rels' } |
+            Sort-Object { $_.FullName.Length } -Descending |
+            ForEach-Object {
+              if (Test-Path -LiteralPath $_.FullName) {
+                Write-Host ("ELIMINADA CARPETA: " + $_.FullName.Substring($raiz.Length))
+                Remove-Item -LiteralPath $_.FullName -Recurse -Force
+              }
+            }
+          Get-ChildItem -LiteralPath $interno -Recurse -File -Force |
+            Where-Object { $_.Name -eq '[Content_Types].xml' -or $_.Extension -eq '.rels' } |
+            ForEach-Object {
+              Write-Host ("ELIMINADO: " + $_.FullName.Substring($raiz.Length))
+              Remove-Item -LiteralPath $_.FullName -Force
+            }
+
+          Write-Host "=== 10 rutas relativas más largas ==="
+          Get-ChildItem staging -Recurse -File -Force |
+            ForEach-Object {
+              [pscustomobject]@{ Largo = $_.FullName.Substring($raiz.Length).TrimStart('\').Length; Ruta = $_.FullName.Substring($raiz.Length) }
+            } | Sort-Object Largo -Descending | Select-Object -First 10 |
+            ForEach-Object { Write-Host ("LARGO " + $_.Largo + ": " + $_.Ruta) }
+
+          Write-Host "=== Nombres problemáticos restantes ==="
+          Get-ChildItem staging -Recurse -Force | Where-Object {
+            $_.Name -match '[^A-Za-z0-9 ._\-\(\)\+,=@]' -or $_.Name -match '[. ]$'
+          } | ForEach-Object { Write-Host ("SOSPECHOSO: " + $_.FullName.Substring($raiz.Length)) }
+
+          $mk = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe |
+                 Where-Object FullName -like '*x64*' | Select-Object -First 1).FullName
+          $msixOut = Join-Path (Resolve-Path dist).Path 'yoltech-1.0.0-x64.msix'
+          & $mk pack /v /d "$raiz" /p "$msixOut" /o
+          $codigo = $LASTEXITCODE
+
+          if ($codigo -ne 0) {
+            Write-Host "=== BISECCIÓN: buscando el archivo que falla ==="
+            $tmp = Join-Path $env:RUNNER_TEMP 'b'
+            $prueba = Join-Path $env:RUNNER_TEMP 'prueba.msix'
+            $manifiesto = Join-Path $raiz 'AppxManifest.xml'
+
+            function Probar($elementos) {
+              if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force }
+              New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+              Copy-Item -LiteralPath $manifiesto -Destination $tmp
+              foreach ($el in $elementos) {
+                $rel = $el.FullName.Substring($raiz.Length).TrimStart('\')
+                $dst = Join-Path $tmp $rel
+                New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
+                Copy-Item -LiteralPath $el.FullName -Destination $dst -Recurse -Force
+              }
+              & $mk pack /nv /d $tmp /p $prueba /o *> $null
+              return ($LASTEXITCODE -eq 0)
+            }
+
+            function Buscar($dir) {
+              $hijos = @(Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -ne 'AppxManifest.xml' })
+              $archivos = @($hijos | Where-Object { -not $_.PSIsContainer })
+              $carpetas = @($hijos | Where-Object { $_.PSIsContainer })
+              if ($archivos.Count -gt 0 -and -not (Probar $archivos)) {
+                foreach ($a in $archivos) {
+                  if (-not (Probar @($a))) { Write-Host ("FALLA: " + $a.FullName.Substring($raiz.Length)) }
+                }
+              }
+              foreach ($c in $carpetas) {
+                if (-not (Probar @($c))) { Buscar $c.FullName }
+              }
+            }
+
+            Buscar $raiz
+            Write-Host "=== FIN DE LA BISECCIÓN ==="
+            exit $codigo
+          }
+
+      - name: Guardar MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: msix
+          path: dist/yoltech-*-x64.msix
+          retention-days: 7
+          if-no-files-found: error
+
+  
+  publicar:
+    needs: [compilar, instaladores, msix]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperar instaladores
+        uses: actions/download-artifact@v4
+        with:
+          name: instaladores
+          path: dist
+
+      - name: Recuperar MSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: msix
+          path: dist
+
+      - name: Recuperar SBOM
+        uses: actions/download-artifact@v4
+        with:
+          name: sbom
+          path: dist
+
+      - name: Tarball del código fuente de la misma etiqueta
+        run: git archive --format=tar.gz -o dist/yoltech-source.tar.gz HEAD
+
+      - name: Publicar en GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/yoltech-*-win-x64.zip
+            dist/yoltech-*-win-x64.zip.sha256
+            dist/yoltech-*-setup-x64.exe
+            dist/yoltech-*-x64.msix
+            dist/SBOM.cdx.json
+            dist/yoltech-source.tar.gz
