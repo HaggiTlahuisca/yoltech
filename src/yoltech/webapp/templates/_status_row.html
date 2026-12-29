@@ -1,0 +1,23 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_status_row.html #}
+<div class="status-row">
+  <span class="filename">{{ filename }}</span>
+  {% if entity_count is not none %}
+    <span>· {{ _('preview.entity_summary').format(count=entity_count, manual=manual_count) }}</span>
+  {% endif %}
+  {% if is_pdf and pdf_output_size_human %}
+    <span>· {{ pdf_output_size_human }}</span>
+  {% endif %}
+  <span class="right">
+    {% if status == "done" %}<span class="ok">✓ {{ _('preview.done') }}</span>
+    {% elif status == "warning" %}<span class="warn">⚠ {{ _('preview.done_with_warnings') }}</span>
+    {% elif status == "downloaded" %}<span class="ok">↓ {{ _('preview.downloaded') }}</span>
+    {% elif status == "error" %}<span class="err">✕ {{ _('preview.failed') }}</span>
+    {% endif %}
+    {% if doc_id and status != "error" %}
+      {% include "_download_button.html" %}
+    {% endif %}
+  </span>
+</div>

@@ -1,0 +1,17 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_tooltip_sources.html — hover tooltip showing token source variants #}
+<div class="tk-tip">
+  <div class="tk-tip-h">{{ _('tooltip.source_label').format(count=variants|map(attribute=1)|sum) }}</div>
+  {% for surface, count in variants %}
+    <div class="tk-row"><span>{{ surface }}</span><span class="count">×{{ count }}</span></div>
+  {% endfor %}
+  <div class="tk-actions">
+    <span style="flex:1"></span>
+    <a class="tk-link danger"
+       hx-post="/preview/{{ doc_id }}/token/{{ token_name }}/unmask?t={{ session_token }}"
+       hx-target="#workspace" hx-swap="innerHTML"
+       data-preview-busy>{{ _('tooltip.unmask') }}</a>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_processing.html #}
+{% with compact=True %}{% include "_drop_zone.html" %}{% endwith %}
+<div class="status-row">
+  <span class="filename">{{ filename }}</span>
+  <span>{{ size_human }}</span>
+  <span class="right" id="processing-status-indicator" style="color:#3b82f6">● {{ _('processing.in_progress') }}</span>
+</div>
+{% if start_on_load %}
+<div hx-get="/settings/modal?t={{ session_token }}&doc_id={{ doc_id }}" hx-trigger="load" hx-target="body" hx-swap="beforeend"></div>
+{% endif %}
+<section hx-ext="sse"
+         sse-connect="/process/{{ doc_id }}?t={{ session_token }}"
+         sse-close="done,failed">
+  <div id="stages-host" sse-swap="stage">
+    {% include "_stages.html" %}
+  </div>
+  <div id="processing-error" sse-swap="failed"
+       hx-on:htmx:after-swap="
+         document.querySelectorAll('#stages-host .stage').forEach(function(el){
+           el.classList.remove('active');
+           el.classList.add('todo');
+         });
+         var ind = document.getElementById('processing-status-indicator');
+         if (ind) { ind.style.color = '#dc2626'; ind.textContent = '✕ {{ _('preview.failed') }}'; }
+         var stages = document.getElementById('stages-host');
+         if (stages) stages.hidden = true;
+       "></div>
+  <div hx-trigger="sse:done" hx-get="/preview/{{ doc_id }}?t={{ session_token }}"
+       hx-target="#workspace" hx-swap="innerHTML"></div>
+  {% if mac_app %}
+    <div data-processing-watchdog
+         hx-get="/process/{{ doc_id }}/completion?t={{ session_token }}"
+         hx-trigger="every 2s"
+         hx-target="#workspace" hx-swap="innerHTML"></div>
+  {% endif %}
+</section>

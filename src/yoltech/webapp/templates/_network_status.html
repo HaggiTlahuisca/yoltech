@@ -1,0 +1,8 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_network_status.html #}
+{% set status_label = _(network.label_key) %}
+<span class="pill" title="{{ status_label }}">
+  <span class="dot {{ network.color }}"></span>{{ status_label }}
+</span>

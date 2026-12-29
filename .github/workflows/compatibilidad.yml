@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+name: Compatibilidad multiplataforma
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "test_verificaciones.py"
+      - "pyproject.toml"
+      - "requisitos.txt"
+      - ".github/workflows/compatibilidad.yml"
+
+jobs:
+  pruebas:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.12"]
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Instalar Yoltech desde cero
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Compilar módulos
+        run: python -m compileall -q src legacy test_verificaciones.py yolt.py
+
+      - name: Ejecutar verificaciones funcionales
+        env:
+          PYTHONPATH: src
+        run: python test_verificaciones.py

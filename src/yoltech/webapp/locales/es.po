@@ -1,0 +1,629 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Yoltech\n"
+"Language: es_MX\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "drop.compact_hint"
+msgstr "Arrastre un archivo aquí"
+
+msgid "drop.formats_hint"
+msgstr "Formatos: DOCX, XLSX, PDF, TXT, MD, CSV, HTML, RTF"
+
+msgid "drop.full_prompt"
+msgstr "Arrastre su documento aquí o haga clic para seleccionarlo"
+
+msgid "error.try_another"
+msgstr "Probar con otro archivo"
+
+msgid "error.crash.report"
+msgstr "Reportar error"
+
+msgid "error.crash.title"
+msgstr "Ocurrió un error inesperado"
+
+msgid "error.crash.body"
+msgstr "No se pudo completar la operación."
+
+msgid "error.crash.hint"
+msgstr "Puede reportar el error para ayudar a corregirlo."
+
+msgid "error.format.title"
+msgstr "Formato no compatible"
+
+msgid "error.format.body"
+msgstr "El archivo no es un formato que Yoltech pueda leer."
+
+msgid "error.format.hint"
+msgstr "Use uno de los formatos admitidos."
+
+msgid "error.password.title"
+msgstr "Documento protegido"
+
+msgid "error.password.body"
+msgstr "El archivo tiene contraseña o está cifrado."
+
+msgid "error.password.hint"
+msgstr "Quite la protección del archivo e intente de nuevo."
+
+msgid "error.missing_model.title"
+msgstr "Falta un modelo de idioma"
+
+msgid "error.missing_model.body"
+msgstr "Se necesita un modelo de idioma para procesar este documento."
+
+msgid "error.missing_model.hint"
+msgstr "Instale el modelo desde configuración."
+
+msgid "feedback.title"
+msgstr "Reportar un caso no detectado"
+
+msgid "feedback.prompt"
+msgstr "Indique qué dato no se detectó correctamente."
+
+msgid "feedback.category"
+msgstr "Categoría"
+
+msgid "feedback.cat.person"
+msgstr "Persona"
+
+msgid "feedback.cat.address"
+msgstr "Dirección"
+
+msgid "feedback.cat.document"
+msgstr "Número de documento"
+
+msgid "feedback.cat.amount"
+msgstr "Importe"
+
+msgid "feedback.cat.crypto"
+msgstr "Cripto"
+
+msgid "feedback.cat.other"
+msgstr "Otro"
+
+msgid "feedback.sample"
+msgstr "Fragmento del texto"
+
+msgid "feedback.sample.placeholder"
+msgstr "Pegue el fragmento que no se anonimizó"
+
+msgid "feedback.context"
+msgstr "Contexto (opcional)"
+
+msgid "feedback.context.placeholder"
+msgstr "Por ejemplo: aparece en el encabezado del contrato"
+
+msgid "feedback.privacy_hint"
+msgstr "Revise que el texto no contenga datos sensibles antes de guardarlo."
+
+msgid "feedback.cancel"
+msgstr "Cancelar"
+
+msgid "feedback.save"
+msgstr "Guardar"
+
+msgid "mask.label"
+msgstr "Anonimizar selección"
+
+msgid "mask.apply"
+msgstr "Anonimizar"
+
+msgid "mask.cancel"
+msgstr "Cancelar"
+
+msgid "mask.all_occurrences"
+msgstr "Aplicar a todas las apariciones"
+
+msgid "mask.already_masked"
+msgstr "Ya anonimizado"
+
+msgid "mask.remaining_occurrences"
+msgstr "Apariciones restantes: {count}"
+
+msgid "model_onboarding.body"
+msgstr "Para detectar nombres de personas en español se necesita un modelo de lenguaje."
+
+msgid "model_onboarding.basic"
+msgstr "Usar modelo básico"
+
+msgid "model_onboarding.basic_note"
+msgstr "El modelo básico detecta menos nombres; puede instalar el modelo completo después."
+
+msgid "model_status.downloading_tooltip"
+msgstr "Descargando el modelo de idioma"
+
+msgid "model_status.installed_tooltip"
+msgstr "Modelos de idioma instalados"
+
+msgid "model_status.missing_tooltip"
+msgstr "Falta instalar el modelo de idioma"
+
+msgid "model_status.downloading_percent"
+msgstr "Descargando {percent}%"
+
+msgid "model_status.installed"
+msgstr "Instalados"
+
+msgid "model_status.none"
+msgstr "Ninguno instalado"
+
+msgid "preview.anon_hint"
+msgstr "Texto anonimizado"
+
+msgid "preview.source_hint"
+msgstr "Texto original"
+
+msgid "preview.yoltd"
+msgstr "Anonimizado"
+
+msgid "preview.original"
+msgstr "Original"
+
+msgid "preview.pdf_output_notice"
+msgstr "La vista derecha corresponde al PDF que se descargará."
+
+msgid "preview.pdf_source_alt"
+msgstr "Página del PDF original"
+
+msgid "preview.pdf_output_alt"
+msgstr "Página del PDF que se descargará"
+
+msgid "preview.clear"
+msgstr "Limpiar selección"
+
+msgid "preview.collapse_other"
+msgstr "Contraer el otro panel"
+
+msgid "preview.expand_pane"
+msgstr "Expandir este panel"
+
+msgid "preview.done"
+msgstr "Listo"
+
+msgid "preview.done_with_warnings"
+msgstr "Listo con advertencias"
+
+msgid "preview.downloaded"
+msgstr "Descargado"
+
+msgid "preview.failed"
+msgstr "Error al procesar"
+
+msgid "preview.entity_summary"
+msgstr "{count} datos detectados, {manual} manuales"
+
+msgid "preview.download"
+msgstr "Descargar"
+
+msgid "preview.download_blocked_title"
+msgstr "Descarga bloqueada"
+
+msgid "preview.download_blocked_notice"
+msgstr "La descarga está bloqueada porque se detectaron los siguientes riesgos. Revise cada caso, corrija el documento o desactive el modo estricto desde Configuración:"
+
+msgid "preview.download_blocked_tooltip"
+msgstr "Hay datos sin resolver"
+
+msgid "preview.download_warn_tooltip"
+msgstr "Hay {count} advertencias; revise antes de descargar"
+
+msgid "preview.open_settings"
+msgstr "Abrir configuración"
+
+msgid "preview.report_miss"
+msgstr "Reportar un caso no detectado"
+
+msgid "processing.in_progress"
+msgstr "Procesando"
+
+msgid "processing.entities_found"
+msgstr "Datos encontrados: {count}"
+
+msgid "processing.error.title"
+msgstr "No se pudo procesar el documento"
+
+msgid "processing.error.hint"
+msgstr "Revise el archivo e intente de nuevo."
+
+msgid "processing.error.hint_mac"
+msgstr "Revise el archivo o abra el registro para ver el detalle."
+
+msgid "processing.error.restart"
+msgstr "Reiniciar"
+
+msgid "processing.error.open_log"
+msgstr "Abrir registro"
+
+msgid "processing.error.model_required"
+msgstr "Falta instalar el modelo de idioma: {languages}"
+
+msgid "settings.title"
+msgstr "Configuración"
+
+msgid "settings.close"
+msgstr "Cerrar"
+
+msgid "settings.close_and_analyze"
+msgstr "Cerrar y analizar"
+
+msgid "settings.pending_hint"
+msgstr "Elija qué datos ocultar. Los datos marcados se ocultan por defecto. Al cerrar, se aplican los cambios e inicia el análisis."
+
+msgid "settings.tab.detection"
+msgstr "Detección"
+
+msgid "settings.tab.languages"
+msgstr "Idiomas"
+
+msgid "settings.tab.updates"
+msgstr "Actualizaciones"
+
+msgid "settings.tab.privacy"
+msgstr "Privacidad"
+
+msgid "settings.detectors"
+msgstr "Detectores"
+
+msgid "settings.strict_mode"
+msgstr "Modo estricto"
+
+msgid "settings.strict_mode.note"
+msgstr "El modo estricto aumenta la sensibilidad de la detección para capturar patrones limítrofes y garantizar la máxima privacidad."
+
+msgid "settings.strict_mode.locked"
+msgstr "Desactivado mientras el modo de ocultamiento sea «Solo datos personalizados», para que las imágenes sin analizar no bloqueen la descarga."
+
+msgid "settings.mask_amounts"
+msgstr "Anonimizar importes"
+
+msgid "settings.mask_amounts.note"
+msgstr "Oculta también los importes monetarios detectados."
+
+msgid "settings.mask_public_entities"
+msgstr "Ocultar entes públicos"
+
+msgid "settings.mask_public_entities.note"
+msgstr "Oculta también secretarías, dependencias y organismos públicos (por ejemplo, SAT o SHCP). Desmarcada, se conservan porque son de conocimiento general."
+
+msgid "settings.custom_masks.title"
+msgstr "Datos personalizados"
+
+msgid "settings.custom_masks.note"
+msgstr "Agregue datos específicos que quiera ocultar. Use un dato por línea."
+
+msgid "settings.custom_masks.mode"
+msgstr "Modo de ocultamiento"
+
+msgid "settings.custom_masks.mode.automatic"
+msgstr "Solo detección automática"
+
+msgid "settings.custom_masks.mode.custom"
+msgstr "Solo datos personalizados"
+
+msgid "settings.custom_masks.mode.combined"
+msgstr "Detección automática y datos personalizados"
+
+msgid "settings.custom_masks.entries"
+msgstr "Datos que se ocultarán"
+
+msgid "settings.custom_masks.entries.placeholder"
+msgstr "Pedro Perez Marín\n112/2026\nAmparo indirecto"
+
+msgid "settings.custom_masks.ignore_case"
+msgstr "Ignorar mayúsculas y minúsculas"
+
+msgid "settings.custom_masks.ignore_accents"
+msgstr "Considerar equivalentes las letras con y sin tilde"
+
+msgid "settings.custom_masks.normalize_spaces"
+msgstr "Ignorar espacios repetidos"
+
+msgid "settings.custom_masks.allow_line_breaks"
+msgstr "Permitir saltos de línea dentro del dato"
+
+msgid "settings.custom_masks.whole_words"
+msgstr "Exigir coincidencia de palabra o frase completa"
+
+msgid "settings.custom_masks.privacy"
+msgstr "Estos datos se mantienen en la sesión y no se guardan en registros ni preferencias permanentes."
+
+msgid "settings.custom_masks.save"
+msgstr "Aplicar configuración"
+
+msgid "settings.pdf_black_box"
+msgstr "Cubrir datos del PDF con cuadro negro"
+
+msgid "settings.pdf_black_box.note"
+msgstr "Solo aplica a PDF. Si está desmarcada, los datos se reemplazan por etiquetas como [PERSONA_1]. Si está marcada, se cubren con un cuadro negro sin etiqueta. En DOCX, XLSX, TXT, HTML y RTF siempre se usan etiquetas."
+
+msgid "settings.pdf_reduce.title"
+msgstr "Reducción de tamaño en PDF"
+
+msgid "settings.pdf_reduce.enabled"
+msgstr "Reducir automáticamente el tamaño del PDF al terminar el testado"
+
+msgid "settings.pdf_reduce.profile"
+msgstr "Perfil de calidad"
+
+msgid "settings.pdf_reduce.profile.screen"
+msgstr "Pantalla y correo (150 ppi, JPEG media — archivos más pequeños)"
+
+msgid "settings.pdf_reduce.profile.print"
+msgstr "Impresión y archivo (300 ppi, JPEG alta — conserva gráficos sin pérdida)"
+
+msgid "settings.pdf_reduce.note"
+msgstr "Se aplica únicamente sobre la copia ya testada. Solo reemplaza la copia si el archivo resultante pesa menos y conserva todas sus páginas."
+
+msgid "preview.pdf_reduce.profile_label"
+msgstr "Perfil de reducción de PDF"
+
+msgid "preview.pdf_reduce.screen"
+msgstr "Pantalla y correo"
+
+msgid "preview.pdf_reduce.print"
+msgstr "Impresión"
+
+msgid "preview.pdf_reduce.button"
+msgstr "Reducir PDF"
+
+msgid "drop.about_hint"
+msgstr "Antes de subir tu documento, lee Acerca de para entender las opciones de Configuración."
+
+msgid "about.title"
+msgstr "Acerca de Yoltech"
+
+msgid "about.intro"
+msgstr "Yoltech detecta y oculta datos personales en tus documentos antes de compartirlos. Antes de analizar, abre Configuración (⚙) y elige qué se oculta."
+
+msgid "about.section.options"
+msgstr "Opciones de Configuración"
+
+msgid "about.mask_amounts"
+msgstr "Oculta importes monetarios, por ejemplo $1,500.00 o 500 USD. Solo reconoce los códigos de moneda que la herramienta conoce; si aparece otra moneda, se muestra un aviso."
+
+msgid "about.mask_public_entities"
+msgstr "Oculta nombres de secretarías, dependencias y organismos públicos, como el SAT o la SHCP. Si está desmarcada, esos nombres se conservan porque son de conocimiento general."
+
+msgid "about.strict_mode"
+msgstr "Aumenta la sensibilidad de la detección para capturar datos en casos límite. Puede ocultar más texto del necesario."
+
+msgid "about.pdf_black_box"
+msgstr "Solo aplica a PDF. Desmarcada (predeterminada), cada dato se reemplaza por una etiqueta como [PERSONA_1]. Marcada, el dato se cubre con un cuadro negro sin etiqueta. En DOCX, XLSX, TXT, HTML y RTF siempre se usan etiquetas."
+
+msgid "about.section.labels"
+msgstr "Etiquetas"
+
+msgid "about.labels"
+msgstr "Las etiquetas están en español, por ejemplo [PERSONA_1] o [TELEFONO_1]. Aparecen igual en la vista previa y en el documento final."
+
+msgid "about.section.codes"
+msgstr "Códigos QR y de barras"
+
+msgid "about.codes"
+msgstr "En PDF, los códigos QR y de barras siempre se cubren con cuadro negro, sin importar la opción anterior. En DOCX y XLSX no se modifican: se muestra un aviso para que los revises. En TXT, HTML y RTF no se pueden revisar las imágenes, y también se muestra un aviso."
+
+msgid "about.section.upload"
+msgstr "Zona de carga"
+
+msgid "about.upload_zone"
+msgstr "Al subir un documento se abre Configuración. El análisis empieza cuando pulsas Cerrar y analizar, así que puedes revisar antes las opciones."
+
+msgid "settings.languages"
+msgstr "Modelos de idioma"
+
+msgid "settings.storage"
+msgstr "Almacenamiento"
+
+msgid "settings.storage.note"
+msgstr "Los modelos se guardan en la carpeta local de Yoltech."
+
+msgid "settings.storage.open"
+msgstr "Abrir carpeta"
+
+msgid "settings.updates"
+msgstr "Actualizaciones"
+
+msgid "settings.updates.note"
+msgstr "Yoltech revisa si hay una versión nueva."
+
+msgid "settings.updates.unconfigured"
+msgstr "Las actualizaciones no están configuradas."
+
+msgid "settings.updates.automatic"
+msgstr "Buscar actualizaciones automáticamente"
+
+msgid "settings.updates.check"
+msgstr "Buscar actualizaciones"
+
+msgid "settings.privacy"
+msgstr "Privacidad"
+
+msgid "settings.privacy.note"
+msgstr "Los documentos se procesan solo en este equipo."
+
+msgid "settings.open_logs"
+msgstr "Abrir registros"
+
+msgid "settings.open_logs.note"
+msgstr "Aquí se guardan eventos de procesamiento y fallos. Abra yoltech-errores-AAAA-MM-DD.log para leer una bitácora consolidada de errores y rastreos. Las bitácoras JSONL solo incluyen formato, cantidad de entidades, códigos de advertencia y hashes técnicos; no guardan el nombre, la ruta ni el texto del documento."
+
+msgid "settings.lang.modal_title"
+msgstr "Modelos de idioma"
+
+msgid "settings.lang.mac_note"
+msgstr "Los modelos se instalan desde la aplicación de Mac."
+
+msgid "settings.lang.installed"
+msgstr "Instalado"
+
+msgid "settings.lang.restart_hint"
+msgstr "Reinicie Yoltech para usar el modelo."
+
+msgid "settings.lang.remove"
+msgstr "Quitar"
+
+msgid "settings.lang.download"
+msgstr "Descargar"
+
+msgid "settings.lang.retry"
+msgstr "Reintentar"
+
+msgid "settings.lang.downloading"
+msgstr "Descargando"
+
+msgid "settings.lang.importing"
+msgstr "Importando"
+
+msgid "settings.lang.checking_local"
+msgstr "Revisando instalación local"
+
+msgid "settings.lang.cancel"
+msgstr "Cancelar"
+
+msgid "settings.lang.cancelling"
+msgstr "Cancelando"
+
+msgid "settings.lang.not_installed"
+msgstr "No instalado"
+
+msgid "settings.lang.missing_bundled"
+msgstr "No instalado. El modelo de idioma viene incluido en Yoltech; restaure sus archivos y reinicie la aplicación."
+
+msgid "settings.lang.failed"
+msgstr "No se pudo instalar"
+
+msgid "tooltip.source_label"
+msgstr "Fuentes: {count}"
+
+msgid "tooltip.unmask"
+msgstr "Mostrar dato"
+
+msgid "update.from_to"
+msgstr "Versión {current} → {latest}"
+
+msgid "update.release_notes"
+msgstr "Notas de la versión"
+
+msgid "update.confirm"
+msgstr "¿Aplicar la actualización y reiniciar Yoltech?"
+
+msgid "update.apply_and_restart"
+msgstr "Actualizar y reiniciar"
+
+msgid "warning.title"
+msgstr "Advertencias"
+
+msgid "warning.detail_text_not_checked"
+msgstr "Algunos datos no pudieron revisarse."
+
+msgid "warning.open_language_models"
+msgstr "Abrir modelos de idioma"
+
+msgid "network.online_uptodate"
+msgstr "Conectado"
+
+msgid "network.update_available"
+msgstr "Actualización disponible"
+
+msgid "network.update_failed"
+msgstr "Error de actualización"
+
+msgid "network.offline_ok"
+msgstr "Modo sin conexión"
+
+msgid "network.no_network"
+msgstr "Sin red"
+
+msgid "stage.parse"
+msgstr "Lectura de documento"
+
+msgid "stage.ocr"
+msgstr "Reconocimiento de texto (OCR)"
+
+msgid "stage.detect_dict"
+msgstr "Detección de patrones"
+
+msgid "stage.detect_ner"
+msgstr "Análisis de entidades locales"
+
+msgid "stage.resolve"
+msgstr "Resolución de coincidencias"
+
+msgid "stage.write"
+msgstr "Generación de documento"
+
+msgid "stage.reduce_pdf"
+msgstr "Reducción de tamaño del PDF"
+
+msgid "settings.cat.people"
+msgstr "Personas"
+
+msgid "settings.cat.companies"
+msgstr "Empresas"
+
+msgid "settings.cat.personal_ids"
+msgstr "Identificaciones"
+
+msgid "settings.cat.financial"
+msgstr "Datos financieros"
+
+msgid "settings.cat.contact"
+msgstr "Datos de contacto"
+
+msgid "settings.cat.documents"
+msgstr "Fechas y documentos"
+
+msgid "settings.cat.other"
+msgstr "Otros"
+
+msgid "settings.lang.spanish"
+msgstr "Español"
+
+msgid "warning.code.PDF_IMAGE_UNCHECKED"
+msgstr "Las imágenes grandes con contenido en páginas con capa de texto no se analizaron con OCR; pueden contener datos visibles que no se anonimizaron."
+
+msgid "warning.code.PDF_ANNOTATION_UNSUPPORTED"
+msgstr "Las anotaciones del PDF no se anonimizan."
+
+msgid "warning.code.PDF_BOOKMARK_UNSUPPORTED"
+msgstr "Los títulos del índice se eliminan durante la anonimización."
+
+msgid "warning.code.PDF_FORM_UNSUPPORTED"
+msgstr "Los campos de formulario del PDF no se anonimizan."
+
+msgid "warning.code.PDF_LAYER_UNSUPPORTED"
+msgstr "Las capas de contenido opcional no se anonimizan."
+
+msgid "warning.code.PDF_SIGNATURE_WILL_INVALIDATE"
+msgstr "La firma criptográfica del documento quedará invalidada."
+
+msgid "warning.code.PDF_EMBEDDED_FILE_UNSUPPORTED"
+msgstr "Los archivos incrustados en el PDF no se anonimizan."
+
+msgid "warning.code.PDF_LINK_UNSUPPORTED"
+msgstr "Las acciones de enlace del PDF no se anonimizan."
+
+msgid "warning.code.PDF_NO_TEXT_PAGE_SKIPPED"
+msgstr "Se omitió una página sin capa de texto; su contenido no se analizó."
+
+msgid "warning.code.TEXT_ENCODING_LEGACY"
+msgstr "Se detectó una codificación heredada; el archivo de salida la conservará."
+
+msgid "warning.code.LANGUAGE_HINT"
+msgstr "Se detectó el idioma del documento."
+
+msgid "warning.code.LANGUAGE_MODEL_UNAVAILABLE"
+msgstr "Falta el modelo de idioma; los nombres de personas podrían no detectarse."
+
+msgid "warning.code.AMOUNT_CURRENCY_UNSUPPORTED"
+msgstr "Hay cifras junto a marcadores de moneda que la herramienta no reconoce; esas cifras podrían seguir visibles. Revíselas."
+
+msgid "warning.code.AMOUNT_FIGURE_NOT_MASKED"
+msgstr "Quedó visible al menos una cifra junto a un marcador de moneda porque su formato no se reconoció. Revise el documento y oculte esa cifra manualmente."

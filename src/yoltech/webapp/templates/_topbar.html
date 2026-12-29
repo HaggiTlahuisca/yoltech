@@ -1,0 +1,32 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_topbar.html #}
+<header class="tb">
+  <div class="page tb-inner">
+    <span class="tb-brand"><img src="/static/brand/favicon-64x64.png" width="28" height="28" alt="" aria-hidden="true">Yoltech<span class="tb-diamond" aria-hidden="true"></span></span>
+    {% if mac_app %}
+      {% include "_model_status.html" %}
+    {% elif not update_available %}
+      {% include "_network_status.html" %}
+    {% endif %}
+    <span class="tb-grow"></span>
+    <span class="lang-picker-wrap" style="position:relative">
+      <button class="tb-btn" data-component="lang-picker"
+              hx-get="/session/lang/menu" hx-target="next .lang-menu" hx-swap="innerHTML">
+        🌐 {{ current_lang|upper }} ▾
+      </button>
+      <span class="lang-menu"></span>
+    </span>
+    <button id="theme-toggle" class="tb-btn" type="button" aria-label="Cambiar tema">Tema claro</button>
+    <button class="tb-btn" data-component="settings-btn"
+            hx-get="/settings/modal" hx-target="body" hx-swap="beforeend">⚙️ Configuración</button>
+    <button class="tb-btn" data-component="about-btn"
+            hx-get="/about/modal" hx-target="body" hx-swap="beforeend">Acerca de</button>
+    <button class="tb-btn tb-btn-exit" type="button" data-component="exit-btn"
+            hx-post="/session/shutdown" hx-target="body" hx-swap="outerHTML"
+            hx-confirm="¿Desea salir, eliminar cachés y cerrar la aplicación?">🚪 Salir</button>
+    {% if not update_available %}<span class="tb-version">v{{ app_version }}</span>{% endif %}
+  </div>
+</header>
+{% if update_available %}{% include "_update_banner.html" %}{% endif %}

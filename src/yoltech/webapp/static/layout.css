@@ -1,0 +1,82 @@
+/* SPDX-FileCopyrightText: 2026 Haggi Tlahuisca */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. */
+/* src/yoltech/webapp/static/layout.css */
+html, body { height: 100%; }
+body {
+  margin: 0; font-family: var(--font-sans); font-size: var(--fs-base);
+  line-height: var(--lh-body); color: var(--fg); background: var(--bg);
+}
+.page { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+#workspace {
+  padding: 24px 0; display: flex; flex-direction: column; gap: 14px;
+  animation: workspace-fade-in 240ms ease-out;
+}
+/* htmx adds .htmx-swapping during swap, .htmx-settling right after. */
+#workspace.htmx-swapping { opacity: 0; transition: opacity 140ms ease-out; }
+#workspace.htmx-settling { animation: workspace-fade-in 260ms ease-out; }
+/* `backwards` so the row keeps its from-state during the staggered delay,
+   but reverts to natural values after animation — leaving no `transform`
+   that would create a containing block and break `position: fixed` for
+   descendant tooltips. */
+#workspace > * { animation: row-fade-in 220ms ease-out backwards; }
+#workspace > *:nth-child(1) { animation-delay: 0ms; }
+#workspace > *:nth-child(2) { animation-delay: 40ms; }
+#workspace > *:nth-child(3) { animation-delay: 80ms; }
+#workspace > *:nth-child(4) { animation-delay: 120ms; }
+
+.split-resizable {
+  display: grid;
+  /* fr units are not allowed inside calc() for grid-template-columns
+     (CSS Grid spec); Firefox/WebKit drop the whole declaration. Compute
+     pane widths as percentages of "container minus splitter" instead. */
+  grid-template-columns: minmax(0, calc((100% - 8px) * var(--split-ratio)))
+                         8px
+                         minmax(0, calc((100% - 8px) * (1 - var(--split-ratio))));
+  gap: 0;
+}
+.split-resizable[data-state="collapsed-source"] {
+  grid-template-columns: 32px 8px minmax(0, 1fr);
+}
+.split-resizable[data-state="collapsed-anon"] {
+  grid-template-columns: minmax(0, 1fr) 8px 32px;
+}
+.splitter {
+  cursor: col-resize; background: transparent;
+  position: relative;
+}
+.splitter:hover,
+.splitter:focus-visible { background: var(--border); outline: none; }
+.splitter::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px; height: 24px; background: var(--fg-muted);
+  border-radius: 1px; opacity: 0.6;
+}
+@media (max-width: 760px) {
+  /* Force single-column stack even if a pane was collapsed before the resize:
+     the [data-state="collapsed-*"] selectors are more specific than the bare
+     class, so override all three states here. */
+  .split-resizable,
+  .split-resizable[data-state="collapsed-source"],
+  .split-resizable[data-state="collapsed-anon"] {
+    grid-template-columns: 1fr;
+  }
+  .splitter, .pane-collapse-btn { display: none; }
+  /* Undo .pane.collapsed visuals at this width so both panes stay readable. */
+  .pane.collapsed { padding: var(--pad-pane); overflow: visible; cursor: default; }
+  .pane.collapsed .pane-body { display: block; }
+  .pane.collapsed .pane-h {
+    writing-mode: horizontal-tb; transform: none;
+    margin: 0 0 10px 0; justify-content: flex-start;
+  }
+}
+
+@keyframes workspace-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes row-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

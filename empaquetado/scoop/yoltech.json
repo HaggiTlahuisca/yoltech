@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "description": "Anonimizador local de documentos jurídicos (es-MX).",
+  "homepage": "https://github.com/HaggiTlahuisca/yoltech",
+  "license": "AGPL-3.0-only",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/HaggiTlahuisca/yoltech/releases/download/v1.0.0/yoltech-1.0.0-win-x64.zip",
+      "hash": "REEMPLAZAR_CON_SHA256_DEL_RELEASE"
+    }
+  },
+  "extract_dir": "yoltech",
+  "bin": [["yolt.exe", "yolt"]],
+  "persist": [],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/HaggiTlahuisca/yoltech/releases/download/v$version/yoltech-$version-win-x64.zip"
+      }
+    }
+  }
+}

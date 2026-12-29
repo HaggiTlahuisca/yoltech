@@ -1,0 +1,46 @@
+{
+  "proyecto": {
+    "nombre": "Yoltech",
+    "version": "1.0.0",
+    "licencia": "AGPL-3.0-only",
+    "archivo_licencia": "LICENSE"
+  },
+  "componentes_no_python": [
+    {
+      "nombre": "GLiNER multi PII en ONNX 4-bit (model_w4_e4.onnx, tokenizer.json, gliner_config.json)",
+      "version": "v1 (hansa-institute/gliner_multi_pii-v1-onnx-w4)",
+      "tipo": "modelo de red neuronal de reconocimiento de entidades",
+      "licencia": "Apache-2.0 (según la ficha del modelo; igual que el original)",
+      "origen": "https://huggingface.co/hansa-institute/gliner_multi_pii-v1-onnx-w4 (modelo original: GLiNER, Urchade Zaratiana et al.)",
+      "se_distribuye_con_yoltech": true,
+      "estado": "viaja dentro del paquete de Yoltech; conservar los avisos de Apache-2.0 y de GLiNER. El encoder base declarado en gliner_config.json (microsoft/mdeberta-v3-base) tiene licencia MIT (Copyright (c) Microsoft Corporation), verificada en el LICENSE del repositorio microsoft/DeBERTa y en la ficha del modelo; conservar también el aviso de copyright y de permiso MIT en la distribución"
+    },
+    {
+      "nombre": "modelos ONNX de RapidOCR (detección, reconocimiento y clasificación de dirección)",
+      "version": "las incluidas en el wheel rapidocr-onnxruntime instalado",
+      "tipo": "modelos de red neuronal embebidos (derivados de PaddleOCR)",
+      "licencia": "Apache-2.0 (heredada de PaddleOCR; verificar el NOTICE del wheel exacto)",
+      "origen": "https://github.com/RapidAI/RapidOCR",
+      "se_distribuye_con_yoltech": true,
+      "estado": "viajan dentro del paquete rapidocr-onnxruntime; confirmar licencia de los modelos en el artefacto exacto antes de distribuir"
+    },
+    {
+      "nombre": "Material visual original de Yoltech (logo.png, favicon.ico, favicon-*.png en material-visual/ y static/brand/)",
+      "version": "1.0.0",
+      "tipo": "activos gráficos propios",
+      "licencia": "CC-BY-SA-4.0",
+      "origen": "Haggi Tlahuisca (obra original de Yoltech; sin concesión de derechos de marca)",
+      "se_distribuye_con_yoltech": true,
+      "estado": "declarado en REUSE.toml y ADDITIONAL_TERMS.md"
+    },
+    {
+      "nombre": "Fuentes tipográficas auto-alojadas (Playfair Display, Cinzel, Source Sans 3, Lora)",
+      "version": "variable (.ttf)",
+      "tipo": "fuentes tipográficas web",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/google/fonts (ofl/playfairdisplay, ofl/cinzel, ofl/sourcesans3, ofl/lora)",
+      "se_distribuye_con_yoltech": true,
+      "estado": "incluidas como obras separadas en src/yoltech/webapp/static/fonts/ junto con sus archivos OFL-*.txt"
+    }
+  ]
+}

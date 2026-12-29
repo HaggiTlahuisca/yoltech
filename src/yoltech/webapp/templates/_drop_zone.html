@@ -1,0 +1,23 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_drop_zone.html — usage: set context var `compact=True` for compact mode #}
+<form class="drop {{ 'compact' if compact else 'empty' }}"
+      hx-post="/upload?t={{ session_token }}"
+      hx-encoding="multipart/form-data"
+      hx-target="#workspace" hx-swap="innerHTML">
+  <label>
+    {% if compact %}
+      ⬆ {{ _('drop.compact_hint') }}
+    {% else %}
+      ⬆ {{ _('drop.full_prompt') }}
+      <div class="hint">{{ _('drop.formats_hint') }}</div>
+      <div class="hint">{{ _('drop.about_hint') }}</div>
+    {% endif %}
+    {# Visually hidden, not `display:none`: the input must stay in the tab order
+       so the zone is reachable from the keyboard (see `.drop input[type=file]`). #}
+    <input type="file" name="file" data-document-input
+           accept=".docx,.xlsx,.pdf,.txt,.md,.csv,.html,.htm,.rtf"
+           onchange="this.form.requestSubmit()">
+  </label>
+</form>

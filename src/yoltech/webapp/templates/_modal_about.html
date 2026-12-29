@@ -1,0 +1,52 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_modal_about.html #}
+<div class="modal-backdrop" onclick="this.remove()">
+  <div class="modal modal-wide" onclick="event.stopPropagation()">
+    <div class="about-brand">
+      <img src="/static/brand/logo.png" alt="Yoltech">
+      <div>
+        <h2>{{ _('about.title') }}</h2>
+        <p class="settings-note">Versión {{ request.app.state.app_version }} · © 2026 Haggi Tlahuisca</p>
+      </div>
+    </div>
+    <p class="settings-note">{{ _('about.intro') }}</p>
+    <p class="settings-note about-links">
+      Licencia <strong>AGPL-3.0-only</strong> con términos adicionales (Sección 7).
+      Código fuente de esta versión:
+      <a href="https://github.com/HaggiTlahuisca/yoltech/tree/v{{ request.app.state.app_version }}" target="_blank" rel="noopener noreferrer">github.com/HaggiTlahuisca/yoltech</a>.
+      «Yoltech», su isologo e ícono son marca del titular; las versiones modificadas deben usar otro nombre e identidad visual o indicar que no son la versión oficial.
+      Logo e íconos: CC-BY-SA-4.0.
+    </p>
+
+    <div class="row">
+      <div class="section-label">{{ _('about.section.options') }}</div>
+      <p class="settings-note"><strong>{{ _('settings.mask_amounts') }}.</strong> {{ _('about.mask_amounts') }}</p>
+      <p class="settings-note"><strong>{{ _('settings.mask_public_entities') }}.</strong> {{ _('about.mask_public_entities') }}</p>
+      <p class="settings-note"><strong>{{ _('settings.strict_mode') }}.</strong> {{ _('about.strict_mode') }}</p>
+      <p class="settings-note"><strong>{{ _('settings.pdf_black_box') }}.</strong> {{ _('about.pdf_black_box') }}</p>
+    </div>
+
+    <div class="row">
+      <div class="section-label">{{ _('about.section.labels') }}</div>
+      <p class="settings-note">{{ _('about.labels') }}</p>
+    </div>
+
+    <div class="row">
+      <div class="section-label">{{ _('about.section.codes') }}</div>
+      <p class="settings-note">{{ _('about.codes') }}</p>
+    </div>
+
+    <div class="row">
+      <div class="section-label">{{ _('about.section.upload') }}</div>
+      <p class="settings-note">{{ _('about.upload_zone') }}</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" onclick="this.closest('.modal-backdrop').remove()">
+        {{ _('settings.close') }}
+      </button>
+    </div>
+  </div>
+</div>

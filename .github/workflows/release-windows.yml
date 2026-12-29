@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+name: release-windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Instalar dependencias bloqueadas y PyInstaller
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requisitos-bloqueados.txt
+          python -m pip install pyinstaller reuse
+
+      - name: Regenerar licencias y SBOM
+        run: python herramientas/auditar_licencias.py
+
+      - name: Descargar textos de licencia y verificar REUSE
+        run: |
+          reuse download --all
+          reuse lint
+
+      # El modelo ONNX no está en Git. Si el equipo de release lo coloca en
+      # src/yoltech/core/language/packs/spanish/models/, la variante es «completa»;
+      # si no, se construye la «ligera» (descarga desde Ajustes > Idiomas).
+
+      - name: Generar iconos MSIX e ícono multitamaño (.ico)
+        run: python empaquetado/generar_assets_msix.py staging/Assets
+
+      - name: Construir ejecutable (onedir)
+        run: pyinstaller empaquetado/yoltech.spec --noconfirm
+
+      - name: Prueba de humo
+        run: dist/yoltech/yolt.exe doctor --no-network
+
+      - name: Empaquetar ZIP + SHA-256
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          if (-not $v -or $v -eq 'main') { $v = '1.0.0' }
+          Compress-Archive -Path dist/yoltech -DestinationPath "dist/yoltech-$v-win-x64.zip"
+          (Get-FileHash "dist/yoltech-$v-win-x64.zip" -Algorithm SHA256).Hash.ToLower() |
+            Set-Content "dist/yoltech-$v-win-x64.zip.sha256"
+
+      - name: Instalador Inno Setup (sin firma)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" empaquetado/inno/yoltech.iss
+
+      - name: MSIX (sin firma; la Store lo firma)
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse dist/yoltech staging/yoltech
+          Copy-Item empaquetado/msix/AppxManifest.xml staging/
+          $mk = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe |
+                 Where-Object FullName -like '*x64*' | Select-Object -First 1).FullName
+          & $mk pack /d staging /p dist/yoltech-1.0.0-x64.msix /o
+
+      - name: Tarball del código fuente de la misma etiqueta
+        run: git archive --format=tar.gz -o dist/yoltech-source.tar.gz HEAD
+
+      - name: Copiar SBOM
+        run: Copy-Item licencias/SBOM.cdx.json dist/SBOM.cdx.json
+
+      - name: Publicar en GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/yoltech-*-win-x64.zip
+            dist/yoltech-*-win-x64.zip.sha256
+            dist/yoltech-*-setup-x64.exe
+            dist/yoltech-*-x64.msix
+            dist/SBOM.cdx.json
+            dist/yoltech-source.tar.gz

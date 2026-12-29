@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+PackageIdentifier: HaggiTlahuisca.Yoltech
+PackageVersion: 1.0.0
+PackageLocale: es-MX
+Publisher: Haggi Tlahuisca
+PublisherUrl: https://github.com/HaggiTlahuisca
+PackageName: Yoltech
+PackageUrl: https://github.com/HaggiTlahuisca/yoltech
+License: AGPL-3.0-only
+LicenseUrl: https://github.com/HaggiTlahuisca/yoltech/blob/main/LICENSE
+Copyright: © 2026 Haggi Tlahuisca
+ShortDescription: Anonimizador local de documentos jurídicos (español de México).
+Tags:
+  - anonimizacion
+  - privacidad
+  - pdf
+  - juridico
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

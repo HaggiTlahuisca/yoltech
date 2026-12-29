@@ -1,0 +1,116 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/base.html #}
+<!doctype html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Yoltech</title>
+  <link rel="icon" href="/static/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/static/brand/favicon-192x192.png">
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+  <script src="/static/htmx-sse.js" defer></script>
+  <script src="/static/tooltip.js" type="module" defer></script>
+  <script src="/static/sync-scroll.js" type="module" defer></script>
+  <script src="/static/split-resize.js" type="module" defer></script>
+  <script src="/static/table-scroll.js" type="module" defer></script>
+  <script src="/static/manual-mask.js" type="module" defer></script>
+  <script src="/static/drop-zone.js" type="module" defer></script>
+  <script src="/static/preview-busy.js" type="module" defer></script>
+  <script src="/static/pdf-preview.js" type="module" defer></script>
+  <script src="/static/highlight-pair.js" type="module" defer></script>
+  <script src="/static/i18n-switch.js" type="module" defer></script>
+  <script src="/static/mac-native-settings.js" type="module" defer></script>
+  <script src="/static/mac-model-onboarding.js" type="module" defer></script>
+  <script src="/static/model-status.js" type="module" defer></script>
+  <script src="/static/settings-tabs.js" defer></script>
+  <script src="/static/lifecycle.js" defer></script>
+</head>
+<body hx-headers='{"X-CSRF-Token":"{{ csrf_token }}"}'
+      data-session-token="{{ session_token }}">
+  <script>
+    // Make every htmx swap on #workspace use a brief fade by default.
+    document.addEventListener("htmx:configRequest", function (e) {
+      var csrfMeta = document.querySelector('meta[name="csrf-token"]');
+      if (csrfMeta) {
+        e.detail.headers["X-CSRF-Token"] = csrfMeta.content;
+      }
+      if (e.detail.elt && e.detail.elt.getAttribute("hx-target") === "#workspace") {
+        e.detail.headers["X-UI-Animated"] = "1";
+      }
+    });
+    document.addEventListener("htmx:beforeSwap", function (e) {
+      var target = e.detail.target;
+      if (target && target.id === "workspace") {
+        // The swap/settle delays are picked up by htmx via the response's hx-swap or default config.
+      }
+    });
+    // Slow swap a bit so users perceive the transition.
+    window.htmxAnimSettings = { swapDelay: 140, settleDelay: 260 };
+
+    // Close the top-most modal on Escape. Works for any element with
+    // `.modal-backdrop` (settings, feedback, future modals).
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var backdrops = document.querySelectorAll(".modal-backdrop");
+      if (!backdrops.length) return;
+      var top = backdrops[backdrops.length - 1];
+      if (top.dataset.dismissable === "false") return;
+      top.remove();
+      e.stopPropagation();
+    });
+
+    // Also dismiss selection popup (manual-mask) on Escape.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".sel-popup").forEach(function (el) { el.remove(); });
+    });
+
+    // Also dismiss the language menu on Escape (outside-click is handled in
+    // i18n-switch.js). The menu is htmx-injected into `.lang-menu`; clearing
+    // its children closes it without touching the picker button.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".lang-menu").forEach(function (el) { el.replaceChildren(); });
+    });
+
+  </script>
+  {% include "_topbar.html" %}
+  <main class="page">
+    <div id="workspace"
+         hx-swap="innerHTML swap:140ms settle:260ms">{% block workspace %}{% endblock %}</div>
+  </main>
+    <script>
+    const btn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      btn.textContent = 'Tema oscuro';
+    }
+
+    btn.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+        btn.textContent = 'Tema claro';
+      } else {
+        root.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+        btn.textContent = 'Tema oscuro';
+      }
+    });
+  </script>
+</body>
+</html>

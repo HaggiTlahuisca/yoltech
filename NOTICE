@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+Yoltech — avisos de componentes de terceros
+
+La licencia principal del código propio de Yoltech (AGPL-3.0-only) se encuentra
+en LICENSE y los términos adicionales en ADDITIONAL_TERMS.md.
+El aviso general y mantenido está en AVISOS.md.
+El inventario detallado está en licencias/LICENCIAS_TERCEROS.md.
+El control manual de componentes no Python está en licencias/inventario_licencias.json.
+El SBOM se encuentra en licencias/SBOM.cdx.json.
+Los avisos, inventarios y textos legales de terceros se conservan en licencias/.
+
+La licencia AGPL-3.0-only corresponde al código propio de Yoltech y no sustituye
+las licencias de terceros. Cada componente redistribuido conserva sus avisos,
+condiciones y texto legal aplicable.
+Marca: «Yoltech», su isologo e ícono no se licencian como marca (Sección 7(e) de la AGPL-3.0, ver ADDITIONAL_TERMS.md). Las versiones modificadas deben cambiar de nombre e identidad visual o indicar que no son la versión oficial. El logo y los íconos están bajo CC-BY-SA-4.0.
+Titular: Haggi Tlahuisca (en Microsoft Store: Haggy Tlahuisca).
+Fuentes auto-alojadas (Playfair Display, Cinzel, Source Sans 3, Lora): SIL OFL 1.1, con sus OFL.txt en src/yoltech/webapp/static/fonts/.
+Código fuente correspondiente: https://github.com/HaggiTlahuisca/yoltech

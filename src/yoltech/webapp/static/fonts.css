@@ -1,0 +1,15 @@
+/* SPDX-FileCopyrightText: 2026 Haggi Tlahuisca */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. */
+/* src/yoltech/webapp/static/fonts.css
+   Fuentes auto-alojadas (SIL OFL 1.1). Los archivos .ttf variables viven en
+   static/fonts/ junto con sus OFL-*.txt (ver static/fonts/LEEME.md).
+   La interfaz no contacta con servidores externos. */
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-style: normal; font-display: swap;
+  src: local("Playfair Display Black"), local("Playfair Display"), url("fonts/PlayfairDisplay-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Cinzel"; font-weight: 400 900; font-style: normal; font-display: swap;
+  src: local("Cinzel"), url("fonts/Cinzel-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-style: normal; font-display: swap;
+  src: local("Source Sans 3"), local("Source Sans Pro"), url("fonts/SourceSans3-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: local("Lora"), url("fonts/Lora-Variable.ttf") format("truetype"); }

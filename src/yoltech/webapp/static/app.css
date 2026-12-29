@@ -1,0 +1,22 @@
+/* SPDX-FileCopyrightText: 2026 Haggi Tlahuisca */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. */
+/* src/yoltech/webapp/static/app.css */
+@import "tokens.css";
+@import "layout.css";
+@import "components.css";
+
+.pdf-preview-toolbar {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.pdf-page-image {
+  display: block;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+}

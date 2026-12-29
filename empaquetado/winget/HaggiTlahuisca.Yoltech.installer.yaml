@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Plantilla: `wingetcreate update HaggiTlahuisca.Yoltech --version 1.0.0 --urls <url_zip>` rellena el hash.
+PackageIdentifier: HaggiTlahuisca.Yoltech
+PackageVersion: 1.0.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: yoltech\yolt.exe
+    PortableCommandAlias: yolt
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/HaggiTlahuisca/yoltech/releases/download/v1.0.0/yoltech-1.0.0-win-x64.zip
+    InstallerSha256: REEMPLAZAR_CON_SHA256_DEL_RELEASE
+ManifestType: installer
+ManifestVersion: 1.6.0

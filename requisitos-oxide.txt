@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+# Backend PDF experimental: PDF Oxide + pikepdf (opcional).
+# No forma parte de requisitos.txt: el backend por defecto sigue siendo PyMuPDF.
+# Instalar con pip:  python -m pip install -r requisitos-oxide.txt
+# Activar con:       set YOLTECH_PDF_BACKEND=pdf_oxide_pikepdf
+#
+# Licencias: pdf_oxide, MIT OR Apache-2.0 (NOTICE incluido en el paquete);
+#            pikepdf, MPL-2.0. Los wheels de Windows incluyen qpdf (Apache-2.0),
+#            OpenSSL (Apache-2.0) y zlib (Zlib); ver third-party-licenses en el paquete.
+
+pdf_oxide==0.3.82
+pikepdf==10.19.0

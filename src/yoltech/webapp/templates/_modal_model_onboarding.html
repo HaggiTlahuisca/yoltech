@@ -1,0 +1,26 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+<div class="modal-backdrop" data-model-onboarding data-dismissable="false">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="model-onboarding-title">
+    <h2 id="model-onboarding-title">{{ _('settings.lang.modal_title') }}</h2>
+    <p class="settings-note">{{ _('model_onboarding.body') }}</p>
+
+    <div class="row">
+      <div class="lang-list">
+        {% for lang in languages %}
+          {% include "_language_row.html" %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="settings-note">{{ _('model_onboarding.basic_note') }}</p>
+    <div class="actions">
+      <button class="btn ghost"
+              hx-post="/settings/languages/onboarding/basic?t={{ token }}"
+              hx-target="closest .modal-backdrop" hx-swap="delete">
+        {{ _('model_onboarding.basic') }}
+      </button>
+    </div>
+  </div>
+</div>

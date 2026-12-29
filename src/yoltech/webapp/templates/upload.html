@@ -1,0 +1,21 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{% extends "base.html" %}
+{% block workspace %}
+  {% if error %}
+    {% include "_error_block.html" %}
+    <div class="action-bar" style="margin-top:12px;">
+      <span class="grow"></span>
+      <button class="btn" hx-post="/session/reset" hx-target="#workspace" hx-swap="innerHTML">
+        {{ _('error.try_another') }}
+      </button>
+    </div>
+  {% else %}
+    {% include "_empty.html" %}
+  {% endif %}
+  {% if show_model_onboarding %}
+    <div hx-get="/settings/languages/onboarding?t={{ session_token }}"
+         hx-trigger="load" hx-target="body" hx-swap="beforeend"></div>
+  {% endif %}
+{% endblock workspace %}

@@ -1,0 +1,85 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+<script>document.body.dataset.docId = "{{ doc_id }}";</script>
+{# Re-render the preview (download button + blocked banner) when strict mode is
+   toggled in settings. Re-fetches the existing result — no re-processing. #}
+<span hidden
+      hx-get="/preview/{{ doc_id }}?t={{ session_token }}"
+      hx-trigger="yoltech:strict-changed from:body"
+      hx-target="#workspace" hx-swap="innerHTML"></span>
+{% with compact=True %}{% include "_drop_zone.html" %}{% endwith %}
+{% include "_status_row.html" %}
+{% if download_blocked %}
+<div class="blocked-banner">
+  <span style="font-size:14px;line-height:1">⛔</span>
+  <div>
+    <div class="title">{{ _('preview.download_blocked_title') }}</div>
+    <div class="detail">
+      {{ _('preview.download_blocked_notice') }}
+      <ul class="detail warn-list">
+        {% for w in warnings if w.tier in ["unsafe", "risky"] %}
+          {%- set _key = 'warning.code.' ~ w.code -%}
+          {%- set _label = _(_key) -%}
+          <li>{{ _label if _label != _key else w.message }}</li>
+        {% endfor %}
+      </ul>
+      <button class="link-btn" data-component="settings-btn"
+              hx-get="/settings/modal" hx-target="body" hx-swap="beforeend">
+        {{ _('preview.open_settings') }}
+      </button>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% if warnings %}{% include "_warning_banner.html" %}{% endif %}
+{% if is_pdf %}
+<div class="pdf-preview-toolbar" data-pdf-preview
+     data-page-count="{{ pdf_page_count }}"
+     data-source-url="/preview/{{ doc_id }}/pdf-page?side=source&t={{ pdf_token }}"
+     data-output-url="/preview/{{ doc_id }}/pdf-page?side=output&t={{ pdf_token }}&v={{ pdf_output_version }}">
+  <button class="btn ghost" type="button" data-pdf-prev disabled>‹</button>
+  <span data-pdf-page aria-live="polite">Página 1 de {{ pdf_page_count }}</span>
+  <button class="btn ghost" type="button" data-pdf-next {% if pdf_page_count <= 1 %}disabled{% endif %}>›</button>
+  <button class="btn ghost" type="button" data-pdf-zoom-out>−</button>
+  <span data-pdf-zoom>100%</span>
+  <button class="btn ghost" type="button" data-pdf-zoom-in>+</button>
+  <span class="hint">{{ _('preview.pdf_output_notice') }}</span>
+  <form class="pdf-reduce-inline"
+        style="display:inline-flex;align-items:center;gap:6px;margin-left:auto"
+        hx-post="/preview/{{ doc_id }}/reduce-pdf?t={{ session_token }}"
+        hx-target="#workspace"
+        hx-swap="innerHTML">
+    <select name="profile" aria-label="{{ _('preview.pdf_reduce.profile_label') }}" class="text-input" style="width:auto;padding:3px 6px;font-size:12px">
+      <option value="print"{% if pdf_reduce_profile == 'print' %} selected{% endif %}>{{ _('preview.pdf_reduce.print') }}</option>
+      <option value="screen"{% if pdf_reduce_profile == 'screen' %} selected{% endif %}>{{ _('preview.pdf_reduce.screen') }}</option>
+    </select>
+    <button class="btn ghost" type="submit">{{ _('preview.pdf_reduce.button') }}</button>
+  </form>
+</div>
+{% if pdf_reduce_notice %}
+<div class="settings-note" role="status" aria-live="polite" style="margin:6px 0 8px 0">
+  {{ pdf_reduce_notice }}
+</div>
+{% endif %}
+{% endif %}
+<div class="split-resizable" id="preview-split"
+     data-state="open" style="--split-ratio: 0.5"
+     data-i18n-collapse="{{ _('preview.collapse_other') }}"
+     data-i18n-expand="{{ _('preview.expand_pane') }}">
+  {% include "_preview_pane_source.html" %}
+  <div class="splitter"
+       role="separator" aria-orientation="vertical"
+       aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"
+       tabindex="0"></div>
+  {% include "_preview_pane_anon.html" %}
+</div>
+<div class="action-bar">
+  <span class="grow"></span>
+  <button class="btn"
+          hx-post="/session/reset?t={{ session_token }}"
+          hx-target="#workspace" hx-swap="innerHTML">
+    {{ _('preview.clear') }}
+  </button>
+  {% include "_download_button.html" %}
+</div>

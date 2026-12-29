@@ -1,0 +1,54 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_preview_pane_anon.html #}
+<div class="pane pane-anon" id="pane-anon" data-side="anon">
+  <div class="pane-h">
+    <span>{{ _('preview.yoltd') }}</span>
+    <span class="hint" title="{{ _('preview.anon_hint') }}">{{ _('preview.anon_hint') }}</span>
+    <button class="pane-collapse-btn" type="button"
+            data-target-side="source"
+            aria-label="{{ _('preview.collapse_other') }}"
+            title="{{ _('preview.collapse_other') }}">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/>
+        <line x1="10" y1="2.5" x2="10" y2="13.5"/>
+        <polyline points="7 6 4.5 8 7 10"/>
+      </svg>
+    </button>
+  </div>
+  <div class="pane-body" data-side="anon">
+    {% if is_pdf %}
+      <img class="pdf-page-image" data-pdf-image="output" alt="{{ _('preview.pdf_output_alt') }}">
+    {% elif render_items is defined %}
+      {% for item in render_items %}
+        {% if item.kind == "paragraph" %}
+          <p>{{ render_yoltd_text(item.anon_text, tokens) }}</p>
+        {% else %}
+          <div class="table-scroll" data-table-id="{{ item.table_id }}">
+            <table class="doc-table">
+              {% for row in item.rows %}
+                <tr>
+                  {% for cell in row %}
+                    <td>
+                      {% for anon_text in cell.anon_texts %}
+                        <p>{{ render_yoltd_text(anon_text, tokens) }}</p>
+                      {% endfor %}
+                    </td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </table>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% elif yoltd_blocks is defined %}
+      {% for block_text in yoltd_blocks %}
+        <p>{{ render_yoltd_text(block_text, tokens) }}</p>
+      {% endfor %}
+    {% else %}
+      {{ render_yoltd_text(text_yoltd, tokens) }}
+    {% endif %}
+  </div>
+</div>

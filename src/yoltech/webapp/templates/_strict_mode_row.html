@@ -1,0 +1,22 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# Fila del modo estricto. Con «Solo datos personalizados» queda desactivada y sin marcar. #}
+<div class="row" id="strict-mode-row"
+     hx-get="/settings/strict-mode/row?t={{ token }}"
+     hx-trigger="yoltech:custom-masks-changed from:body"
+     hx-swap="outerHTML">
+  <label class="inline">
+    <input type="checkbox"
+           name="enabled"
+           value="true"
+           {{ "checked" if strict_mode and not strict_locked }}
+           {{ "disabled" if strict_locked }}
+           hx-post="/settings/strict-mode/toggle"
+           hx-include="this"
+           hx-swap="none">
+    <span>{{ _('settings.strict_mode') }}</span>
+  </label>
+  <p class="settings-note">{{ _('settings.strict_mode.note') }}</p>
+  {% if strict_locked %}<p class="settings-note">{{ _('settings.strict_mode.locked') }}</p>{% endif %}
+</div>

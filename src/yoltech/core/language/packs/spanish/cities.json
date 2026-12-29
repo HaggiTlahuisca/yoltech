@@ -1,0 +1,15 @@
+{
+  "cities": [
+    "Ciudad de México", "Guadalajara", "Monterrey", "Puebla", "Tijuana", "Toluca", "León", "Ciudad Juárez", "Querétaro", "San Luis Potosí", 
+    "Torreón", "Mérida", "Aguascalientes", "Saltillo", "Chihuahua", "Cancún", "Hermosillo", "Mexicali", "Cuernavaca", "Morelia", 
+    "Culiacán", "Tampico", "Veracruz", "Reynosa", "Acapulco", "Tuxtla Gutiérrez", "Oaxaca", "Durango", "Xalapa", "Pachuca", "Tlaxcala", 
+    "Matamoros", "Irapuato", "Mazatlán", "Villahermosa", "Tepic", "Nuevo Laredo", "Celaya", "Puerto Vallarta", "Ciudad Obregón", "Ensenada", "Coatzacoalcos", 
+    "Orizaba", "Monclova", "Los Cabos", "Ciudad Victoria", "Uruapan", "Tehuacán", "Colima-Villa de Álvarez", "Zacatecas", "Los Mochis", "Playa del Carmen", 
+    "Texmelucan", "Nogales", "La Paz", "Campeche", "Minatitlán", "Chilpancingo", "Córdoba", "Poza Rica", "Zamora", 
+    "García", "Tapachula", "Cuautla", "San Juan del Río", "Ciudad del Carmen", "Tulancingo", "San Cristóbal de las Casas", 
+    "Salamanca", "Piedras Negras", "San Luis Río Colorado", "Chetumal", "Manzanillo", "Lázaro Cárdenas", 
+    "Acuña", "Guaymas", "Fresnillo", "San Francisco del Rincón", "Ciudad Valles", "Guanajuato", "Cuauhtémoc", 
+    "Delicias", "Iguala", "Navojoa", "Lagos de Moreno", "Túxpam", "Hidalgo del Parral", "Comitán", "Tecomán", 
+    "Ciudad Guzmán", "Río Bravo", "Tuxtepec", "Juchitán", "Silao", "Apatzingán", "Sabinas", "Ocotlán"
+  ]
+}

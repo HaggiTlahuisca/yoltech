@@ -1,0 +1,41 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_sel_popup.html #}
+<form class="sel-form"
+      method="post"
+      action="/preview/{{ doc_id }}/manual-mask?t={{ token }}"
+      hx-post="/preview/{{ doc_id }}/manual-mask?t={{ token }}"
+      hx-target="#workspace"
+      hx-swap="innerHTML"
+      data-preview-busy
+      hx-on::after-request="document.querySelector('.sel-popup')?.remove()">
+  <span class="sel-label">{{ _('mask.label') }}</span>
+  <select name="token_type">
+    <option value="{{ suggested_type }}" selected>Tipo sugerido (automático)</option>
+    <option value="Person">Persona</option>
+    <option value="Address">Dirección</option>
+    <option value="Phone">Teléfono</option>
+    <option value="Email">Correo electrónico</option>
+    <option value="DocNumber">Número de documento</option>
+    <option value="Amount">Monto</option>
+    <option value="Date">Fecha</option>
+    <option value="Custom">Personalizado</option>
+  </select>
+  {% if pending_count and pending_count > 1 %}
+  <label class="sel-all">
+    <input type="checkbox" name="all_occurrences" value="1">
+    {% if masked_count %}{{ _('mask.remaining_occurrences') % pending_count }}{% else %}{{ _('mask.all_occurrences') % occurrence_count }}{% endif %}
+  </label>
+  {% endif %}
+  {% if masked_count %}
+  <span class="sel-note">{{ _('mask.already_masked') % masked_count }}</span>
+  {% endif %}
+  <input type="hidden" name="block_id" value="{{ block_id }}">
+  <input type="hidden" name="start" value="{{ start }}">
+  <input type="hidden" name="end" value="{{ end }}">
+  <button class="btn primary apply" type="submit">
+    {{ _('mask.apply') }}
+  </button>
+  <button class="btn ghost" type="button" onclick="this.closest('.sel-popup').remove()">{{ _('mask.cancel') }}</button>
+</form>

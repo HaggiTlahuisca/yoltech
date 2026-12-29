@@ -1,0 +1,305 @@
+<!-- SPDX-FileCopyrightText: 2026 Haggi Tlahuisca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. -->
+{# templates/_modal_settings.html #}
+{% set active_settings_pane = settings_pane if mac_app else 'detection' %}
+<div class="modal-backdrop"{% if pending_doc_id %} data-dismissable="false"{% else %} onclick="this.remove()"{% endif %}>
+  <div class="modal modal-wide{% if mac_app %} settings-modal{% endif %}"
+       data-settings-modal
+       onclick="event.stopPropagation()">
+    <h2>{{ _('settings.title') }}</h2>
+    {% if pending_doc_id %}<p class="settings-note">{{ _('settings.pending_hint') }}</p>{% endif %}
+
+    {% if mac_app %}
+      <div class="settings-tabs"
+           data-settings-tabs
+           role="tablist"
+           aria-label="{{ _('settings.title') }}"
+           aria-orientation="horizontal">
+        <button type="button"
+                id="settings-tab-detection"
+                class="settings-tab"
+                role="tab"
+                aria-controls="settings-pane-detection"
+                aria-selected="{{ 'true' if active_settings_pane == 'detection' else 'false' }}"
+                tabindex="{{ '0' if active_settings_pane == 'detection' else '-1' }}"
+                data-settings-tab="detection"
+                hx-post="/settings/pane?t={{ token }}"
+                hx-vals='{"pane":"detection"}'
+                hx-swap="none">
+          <span class="settings-tab-icon" aria-hidden="true">⚙︎</span>
+          <span>{{ _('settings.tab.detection') }}</span>
+        </button>
+        <button type="button"
+                id="settings-tab-languages"
+                class="settings-tab"
+                role="tab"
+                aria-controls="settings-pane-languages"
+                aria-selected="{{ 'true' if active_settings_pane == 'languages' else 'false' }}"
+                tabindex="{{ '0' if active_settings_pane == 'languages' else '-1' }}"
+                data-settings-tab="languages"
+                hx-post="/settings/pane?t={{ token }}"
+                hx-vals='{"pane":"languages"}'
+                hx-swap="none">
+          <span class="settings-tab-icon settings-tab-letter" aria-hidden="true">A</span>
+          <span>{{ _('settings.tab.languages') }}</span>
+        </button>
+        <button type="button"
+                id="settings-tab-updates"
+                class="settings-tab"
+                role="tab"
+                aria-controls="settings-pane-updates"
+                aria-selected="{{ 'true' if active_settings_pane == 'updates' else 'false' }}"
+                tabindex="{{ '0' if active_settings_pane == 'updates' else '-1' }}"
+                data-settings-tab="updates"
+                hx-post="/settings/pane?t={{ token }}"
+                hx-vals='{"pane":"updates"}'
+                hx-swap="none">
+          <span class="settings-tab-icon" aria-hidden="true">↻</span>
+          <span>{{ _('settings.tab.updates') }}</span>
+        </button>
+        <button type="button"
+                id="settings-tab-privacy"
+                class="settings-tab"
+                role="tab"
+                aria-controls="settings-pane-privacy"
+                aria-selected="{{ 'true' if active_settings_pane == 'privacy' else 'false' }}"
+                tabindex="{{ '0' if active_settings_pane == 'privacy' else '-1' }}"
+                data-settings-tab="privacy"
+                hx-post="/settings/pane?t={{ token }}"
+                hx-vals='{"pane":"privacy"}'
+                hx-swap="none">
+          <span class="settings-tab-icon" aria-hidden="true">▣</span>
+          <span>{{ _('settings.tab.privacy') }}</span>
+        </button>
+      </div>
+    {% endif %}
+
+    <div{% if mac_app %} class="settings-pane-host"{% endif %}>
+      <section class="settings-pane"
+               data-settings-pane="detection"
+               {% if mac_app %}
+                 id="settings-pane-detection"
+                 role="tabpanel"
+                 aria-labelledby="settings-tab-detection"
+                 {% if active_settings_pane != 'detection' %}hidden{% endif %}
+               {% endif %}>
+        <div class="row">
+          <div class="section-label">{{ _('settings.detectors') }}</div>
+          <div class="detector-grid">
+            {% for cat in detector_categories %}
+              <div class="detector-cat">
+                <div class="detector-cat-label">{{ _(cat.label_key) }}</div>
+                {% for d in cat.detectors %}
+                  <label class="detector-row">
+                    <input type="checkbox"
+                           name="enabled"
+                           value="true"
+                           {{ "checked" if d.enabled }}
+                           {{ "disabled" if d.required }}
+                           hx-post="/detector/{{ d.name }}/toggle"
+                           hx-include="this"
+                           hx-swap="none">
+                    <span class="name">{{ d.label }}</span>
+                    {% if d.tier == "P2" %}<span class="badge">P2</span>{% endif %}
+                  </label>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        {% include "_strict_mode_row.html" %}
+
+        <div class="row">
+          <label class="inline">
+            <input type="checkbox"
+                   name="enabled"
+                   value="true"
+                   {{ "checked" if mask_amounts }}
+                   hx-post="/settings/mask-amounts/toggle"
+                   hx-include="this"
+                   hx-swap="none">
+            <span>{{ _('settings.mask_amounts') }}</span>
+          </label>
+          <p class="settings-note">{{ _('settings.mask_amounts.note') }}</p>
+        </div>
+
+        <div class="row">
+          <label class="inline">
+            <input type="checkbox"
+                   name="enabled"
+                   value="true"
+                   {{ "checked" if mask_public_entities }}
+                   hx-post="/settings/mask-public-entities/toggle"
+                   hx-include="this"
+                   hx-swap="none">
+            <span>{{ _('settings.mask_public_entities') }}</span>
+          </label>
+          <p class="settings-note">{{ _('settings.mask_public_entities.note') }}</p>
+        </div>
+
+        <div class="row settings-pane-section">
+          <div class="section-label">{{ _('settings.custom_masks.title') }}</div>
+          <p class="settings-note">{{ _('settings.custom_masks.note') }}</p>
+          <form id="custom-mask-config"
+                hx-post="/settings/custom-masks?t={{ token }}"
+                hx-trigger="submit"
+                hx-swap="none">
+            <label class="field-label" for="custom_mode">{{ _('settings.custom_masks.mode') }}</label>
+            <select id="custom_mode" name="custom_mode" class="text-input">
+              <option value="automatic"{% if custom_masks.mode == 'automatic' %} selected{% endif %}>{{ _('settings.custom_masks.mode.automatic') }}</option>
+              <option value="custom"{% if custom_masks.mode == 'custom' %} selected{% endif %}>{{ _('settings.custom_masks.mode.custom') }}</option>
+              <option value="combined"{% if custom_masks.mode == 'combined' %} selected{% endif %}>{{ _('settings.custom_masks.mode.combined') }}</option>
+            </select>
+            <label class="field-label" for="custom_entries">{{ _('settings.custom_masks.entries') }}</label>
+            <textarea id="custom_entries" name="custom_entries" class="text-input" rows="5" placeholder="{{ _('settings.custom_masks.entries.placeholder') }}">{{ custom_masks.entries | join('\n') }}</textarea>
+            <div class="settings-checkbox-grid">
+              <label class="inline"><input type="checkbox" name="custom_ignore_case" value="true"{% if custom_masks.ignore_case %} checked{% endif %}> {{ _('settings.custom_masks.ignore_case') }}</label>
+              <label class="inline"><input type="checkbox" name="custom_ignore_accents" value="true"{% if custom_masks.ignore_accents %} checked{% endif %}> {{ _('settings.custom_masks.ignore_accents') }}</label>
+              <label class="inline"><input type="checkbox" name="custom_normalize_spaces" value="true"{% if custom_masks.normalize_spaces %} checked{% endif %}> {{ _('settings.custom_masks.normalize_spaces') }}</label>
+              <label class="inline"><input type="checkbox" name="custom_allow_line_breaks" value="true"{% if custom_masks.allow_line_breaks %} checked{% endif %}> {{ _('settings.custom_masks.allow_line_breaks') }}</label>
+              <label class="inline"><input type="checkbox" name="custom_whole_words" value="true"{% if custom_masks.whole_words %} checked{% endif %}> {{ _('settings.custom_masks.whole_words') }}</label>
+            </div>
+            <p class="settings-note">{{ _('settings.custom_masks.privacy') }}</p>
+            <button type="submit" class="btn">{{ _('settings.custom_masks.save') }}</button>
+          </form>
+        </div>
+
+        <div class="row">
+          <label class="inline">
+            <input type="checkbox"
+                   name="enabled"
+                   value="true"
+                   {{ "checked" if pdf_black_box }}
+                   hx-post="/settings/pdf-black-box/toggle"
+                   hx-include="this"
+                   hx-swap="none">
+            <span>{{ _('settings.pdf_black_box') }}</span>
+          </label>
+          <p class="settings-note">{{ _('settings.pdf_black_box.note') }}</p>
+        </div>
+
+        <div class="row settings-pane-section">
+          <div class="section-label">{{ _('settings.pdf_reduce.title') }}</div>
+          <form hx-post="/settings/pdf-reduce?t={{ token }}"
+                hx-trigger="change"
+                hx-swap="none">
+            <label class="inline">
+              <input type="checkbox"
+                     name="pdf_reduce_enabled"
+                     value="true"
+                     {{ "checked" if pdf_reduce_enabled }}>
+              <span>{{ _('settings.pdf_reduce.enabled') }}</span>
+            </label>
+            <label class="field-label" for="pdf_reduce_profile">{{ _('settings.pdf_reduce.profile') }}</label>
+            <select id="pdf_reduce_profile" name="pdf_reduce_profile" class="text-input">
+              <option value="print"{% if pdf_reduce_profile == 'print' %} selected{% endif %}>{{ _('settings.pdf_reduce.profile.print') }}</option>
+              <option value="screen"{% if pdf_reduce_profile == 'screen' %} selected{% endif %}>{{ _('settings.pdf_reduce.profile.screen') }}</option>
+            </select>
+          </form>
+          <p class="settings-note">{{ _('settings.pdf_reduce.note') }}</p>
+        </div>
+      </section>
+
+      <section class="settings-pane"
+               data-settings-pane="languages"
+               {% if mac_app %}
+                 id="settings-pane-languages"
+                 role="tabpanel"
+                 aria-labelledby="settings-tab-languages"
+                 {% if active_settings_pane != 'languages' %}hidden{% endif %}
+               {% endif %}>
+        <div class="row">
+          <div class="section-label">{{ _('settings.languages') }}</div>
+          {% if mac_app %}<p class="settings-note">{{ _('settings.lang.mac_note') }}</p>{% endif %}
+          <div class="lang-list">
+            {% for lang in languages %}
+              {% include "_language_row.html" %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% if mac_app %}
+          <div class="row settings-split settings-pane-section">
+            <div>
+              <div class="section-label">{{ _('settings.storage') }}</div>
+              <p class="settings-note">{{ _('settings.storage.note') }}</p>
+            </div>
+            <a class="btn" href="yoltech://open-model-folder">{{ _('settings.storage.open') }}</a>
+          </div>
+        {% endif %}
+      </section>
+
+      {% if mac_app %}
+        <section class="settings-pane"
+                 id="settings-pane-updates"
+                 data-settings-pane="updates"
+                 role="tabpanel"
+                 aria-labelledby="settings-tab-updates"
+                 {% if active_settings_pane != 'updates' %}hidden{% endif %}>
+          <div class="row settings-split">
+            <div>
+              <div class="section-label">{{ _('settings.updates') }}</div>
+              <p class="settings-note">
+                {{ _('settings.updates.note') if updates_configured else _('settings.updates.unconfigured') }}
+              </p>
+              {% if updates_configured %}
+                <label class="inline">
+                  <input type="checkbox" {{ "checked" if auto_update_check }}
+                         data-mac-auto-update>
+                  <span>{{ _('settings.updates.automatic') }}</span>
+                </label>
+              {% endif %}
+            </div>
+            {% if updates_configured %}
+              <a class="btn" href="yoltech://check-updates">{{ _('settings.updates.check') }}</a>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="settings-pane"
+                 id="settings-pane-privacy"
+                 data-settings-pane="privacy"
+                 role="tabpanel"
+                 aria-labelledby="settings-tab-privacy"
+                 {% if active_settings_pane != 'privacy' %}hidden{% endif %}>
+          <div class="row">
+            <div class="section-label">{{ _('settings.privacy') }}</div>
+            <p class="settings-note">{{ _('settings.privacy.note') }}</p>
+          </div>
+          <div class="row settings-pane-section">
+            <button class="modal-link" hx-post="/settings/open-logs-folder" hx-swap="none">
+              {{ _('settings.open_logs') }}
+            </button>
+            <p class="settings-note">{{ _('settings.open_logs.note') }}</p>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+
+    {% if not mac_app %}
+      <div class="row">
+        <button class="modal-link" hx-post="/settings/open-logs-folder" hx-swap="none">
+          {{ _('settings.open_logs') }}
+        </button>
+        <p class="settings-note">{{ _('settings.open_logs.note') }}</p>
+      </div>
+    {% endif %}
+
+    <div class="actions">
+      {% if pending_doc_id %}
+        <button class="btn primary"
+                hx-post="/process/{{ pending_doc_id }}/start?t={{ token }}"
+                hx-swap="none"
+                hx-on::after-request="this.closest('.modal-backdrop').remove()">
+          {{ _('settings.close_and_analyze') }}
+        </button>
+      {% else %}
+        <button class="btn primary" onclick="this.closest('.modal-backdrop').remove()">
+          {{ _('settings.close') }}
+        </button>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+/* SPDX-FileCopyrightText: 2026 Haggi Tlahuisca */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Additional terms apply under Section 7; see ADDITIONAL_TERMS.md. */
+/* src/yoltech/webapp/static/tokens.css
+   Paleta según material-visual/ficha-tecnica.md.
+   Regla: el Rojo Cochinilla (#960018) se usa SOLO como fondo o borde,
+   siempre con texto Crema Pergamino encima; nunca como color de texto. */
+@import "fonts.css";
+
+:root {
+  /* Tema oscuro por defecto */
+  --bg: #1a1a1a;            /* Pizarra Profunda */
+  --surface: #2c2c2c;       /* Carbón Ahumado */
+  --border: #3a3a3a;
+  --border-2: rgba(201, 162, 39, 0.4); /* Oro Antiguo al 40 % */
+  --fg: #ede6d6;            /* Crema Pergamino */
+  --fg-muted: #a8a8a8;      /* Ceniza */
+  --fg-subtle: #8a8a8a;
+
+  --bg-document: #f0eae0;   /* Papel Amate */
+  --text-document: #1e1e1e; /* Tinta de Carbón */
+
+  --btn-primary-bg: #960018; /* Rojo Cochinilla (solo fondo) */
+  --btn-primary-hover: #b3001d;
+  --btn-primary-fg: #ede6d6;
+  --btn-ok-bg: #00a86b;      /* Verde Jade */
+  --btn-ok-fg: #1a1a1a;
+
+  --token-bg: #0b4d35; --token-fg: #ede6d6; --token-hover-bg: #0f6b4a;
+  --token-manual-bg: #1e3a8a; --token-manual-fg: #ede6d6; --token-manual-hover-bg: #2a4fb5;
+  --token-warn-bg: #5c4a10; --token-warn-fg: #ede6d6;
+  --entity-line: #960018; --entity-manual: #60a5fa; --entity-warn: #c9a227;
+
+  --warn-bg: #3a3010; --warn-border: #c9a227; --warn-fg: #ede6d6;
+  --error-bg: #5a0010; --error-border: #960018; --error-fg: #ede6d6;
+  --ok: #00a86b; --info-bg: #1e40af; --info-fg: #dbeafe;
+
+  --font-brand: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-slogan: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-doc: "Lora", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-xs: 13px; --fs-sm: 14px; --fs-base: 16px; --fs-lg: 18px;
+  --lh-body: 1.55; --lh-pane: 1.7;
+
+  --r-sm: 4px; --r-md: 6px; --r-lg: 8px; --r-pill: 9999px;
+  --pad-pane: 16px; --pad-body: 18px; --gap-row: 12px;
+}
+
+[data-theme="light"] {
+  --bg: #f0eae0;            /* Papel Amate */
+  --surface: #faf6ee;
+  --border: #d8cfbd; --border-2: rgba(201, 162, 39, 0.55);
+  --fg: #1e1e1e; --fg-muted: #4d4a44; --fg-subtle: #6b665c;
+
+  --btn-ok-fg: #0d1f17;
+
+  --token-bg: #c4ecd9; --token-fg: #0b3d2a; --token-hover-bg: #a6e0c4;
+  --token-manual-bg: #dbeafe; --token-manual-fg: #1e40af; --token-manual-hover-bg: #bfdbfe;
+  --token-warn-bg: #f3e6b8; --token-warn-fg: #5c4a10;
+  --entity-manual: #3b82f6;
+
+  --warn-bg: #f6ecc4; --warn-border: #c9a227; --warn-fg: #4a3a08;
+  /* En tema claro el texto de alertas es tinta oscura sobre fondo claro con borde cochinilla */
+  --error-bg: #f1d9d9; --error-border: #960018; --error-fg: #1e1e1e;
+  --ok: #00875a; --info-bg: #1e40af; --info-fg: #dbeafe;
+}

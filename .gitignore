@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 Haggi Tlahuisca
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms apply under Section 7; see ADDITIONAL_TERMS.md.
+# Entornos virtuales y Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Empaquetado y compilación
+build/
+dist/
+eggs/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Pruebas, cobertura y caché de herramientas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+.yoltech/
+settings.json
+
+# Documentos de prueba, salidas testadas y bitácoras locales (protección de datos)
+*_yoltech_testado.*
+*_yoltech_oficiales_*.*
+*.jsonl
+logs/
+*.log
+tmp/
+temp/
+uploads/
+outputs/
+*.pdf
+*.docx
+*.xlsx
+*.rtf
+
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Modelos ONNX locales (excluidos de Git; los descargan los instaladores o la app)
+*.onnx
+
+# Extras
+INFORME_ESTADO_YOLTECH.md
+BIBLIA_YOLTECH.md
+Agente leeme siempre.txt
+Archivos pdfcraft/
+PLAN_MASCARAS_PERSONALIZADAS_YOLTECH.md
+PLAN_MASCARAS_PERSONALIZADAS_YOLTECH.txt
+instalados por uv.txt
