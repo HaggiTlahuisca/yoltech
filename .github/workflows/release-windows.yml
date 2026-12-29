@@ -104,7 +104,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-    msix:
+  msix:
     needs: compilar
     runs-on: windows-latest
     steps:
@@ -212,7 +212,6 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  
   publicar:
     needs: [compilar, instaladores, msix]
     runs-on: windows-latest
