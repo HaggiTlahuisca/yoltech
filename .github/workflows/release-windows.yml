@@ -65,7 +65,7 @@ jobs:
           choco install innosetup -y --no-progress
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" empaquetado/inno/yoltech.iss
 
-      - name: MSIX (sin firma; la Store lo firma)
+            - name: MSIX (sin firma; la Store lo firma)
         shell: pwsh
         run: |
           Copy-Item -Recurse dist/yoltech staging/yoltech
@@ -76,8 +76,17 @@ jobs:
           Get-ChildItem staging -Recurse -File -Include '*.pyc','*.pyo' |
             Remove-Item -Force -ErrorAction SilentlyContinue
 
-          Write-Host "=== Archivos con nombres problemáticos ==="
           $raiz = (Resolve-Path staging).Path
+
+          Write-Host "=== Eliminando nombres reservados de OPC ==="
+          Get-ChildItem staging -Recurse -File -Force |
+            Where-Object { $_.Name -eq '[Content_Types].xml' } |
+            ForEach-Object {
+              Write-Host ("ELIMINADO: " + $_.FullName.Substring($raiz.Length))
+              Remove-Item -LiteralPath $_.FullName -Force
+            }
+
+          Write-Host "=== Nombres problemáticos restantes ==="
           $malos = Get-ChildItem staging -Recurse -Force | Where-Object {
             $_.Name -match '[^A-Za-z0-9 ._\-\(\)\+,=@]' -or $_.Name -match '[. ]$'
           }
