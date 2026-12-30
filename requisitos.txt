@@ -22,7 +22,7 @@ pyrxing<0.9.0
 
 # Motor OCR embebido (ONNX Runtime, sin binario externo).
 rapidocr-onnxruntime>=1.4
-onnxruntime>=1.32
+onnxruntime>=1.32,<2
 
 
 # Servidor web local (127.0.0.1) y dependencias de la interfaz.

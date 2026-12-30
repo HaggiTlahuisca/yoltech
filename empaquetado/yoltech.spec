@@ -11,7 +11,7 @@ Variante ligera (sin modelo GLiNER): definir YOLTECH_LIGHT=1.
 import os
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_all, collect_data_files
+from PyInstaller.utils.hooks import collect_all
 
 ROOT = Path(SPECPATH).parent
 SRC = ROOT / "src" / "yoltech"
@@ -36,7 +36,7 @@ datas.append((str(ROOT / "licencias"), "licencias"))
 
 # Dependencias con datos, binarios o importaciones dinámicas
 for pkg in (
-    "onnxruntime", "rapidocr_onnxruntime", "pymupdf", "fitz", "tokenizers",
+    "onnxruntime", "rapidocr_onnxruntime", "pymupdf", "tokenizers",
     "lingua", "phonenumbers", "pyrxing", "babel", "dateparser",
 ):
     try:
@@ -46,8 +46,6 @@ for pkg in (
     datas += d
     binaries += b
     hiddenimports += h
-datas += collect_data_files("dateparser")
-datas += collect_data_files("babel")
 
 hiddenimports += [
     "uvicorn.loops.auto", "uvicorn.loops.asyncio",
@@ -62,7 +60,11 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
-    excludes=["tkinter", "pytest"],
+    excludes=[
+        "tkinter", "pytest", "huggingface_hub", "hf_xet", "fsspec", "tqdm",
+        "filelock", "networkx", "psutil", "opentelemetry", "tabulate",
+        "uvloop", "watchfiles", "unittest", "setuptools",
+    ],
 )
 pyz = PYZ(a.pure)
 _multi_ico = ROOT / "staging" / "Assets" / "yoltech-multi.ico"

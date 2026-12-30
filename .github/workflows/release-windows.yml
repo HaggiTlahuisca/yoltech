@@ -29,7 +29,8 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requisitos-bloqueados.txt
+          python -m pip install --no-deps -r requisitos-bloqueados.txt
+          python -m pip install --no-deps .
           python -m pip install pyinstaller "reuse[charset-normalizer]"
 
       - name: Regenerar licencias y SBOM

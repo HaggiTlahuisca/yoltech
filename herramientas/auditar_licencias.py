@@ -11,6 +11,7 @@ ni bibliotecas nativas; esos componentes se mantienen en licencias/inventario_li
 from __future__ import annotations
 
 import argparse
+import re
 from datetime import datetime, timezone
 import importlib.metadata as metadata
 import json
@@ -22,6 +23,77 @@ EXCLUIDOS = {
     "pipdeptree",
     "setuptools",
     "wheel",
+}
+
+SPDX_LICENSE_IDS = {
+    "0BSD",
+    "AFL-3.0",
+    "AGPL-1.0-only",
+    "AGPL-1.0-or-later",
+    "AGPL-3.0-only",
+    "AGPL-3.0-or-later",
+    "Apache-1.1",
+    "Apache-2.0",
+    "Artistic-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSD-3-Clause-Clear",
+    "BSL-1.0",
+    "CC-BY-3.0",
+    "CC-BY-4.0",
+    "CC-BY-SA-3.0",
+    "CC-BY-SA-4.0",
+    "CC0-1.0",
+    "CDDL-1.0",
+    "CDDL-1.1",
+    "ECL-2.0",
+    "EPL-1.0",
+    "EPL-2.0",
+    "EUPL-1.1",
+    "EUPL-1.2",
+    "GFDL-1.2-only",
+    "GFDL-1.3-only",
+    "GPL-1.0-only",
+    "GPL-1.0-or-later",
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "HPND",
+    "ISC",
+    "LGPL-2.0-only",
+    "LGPL-2.0-or-later",
+    "LGPL-2.1-only",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0-only",
+    "LGPL-3.0-or-later",
+    "MIT",
+    "MIT-0",
+    "MPL-1.1",
+    "MPL-2.0",
+    "MS-PL",
+    "NCSA",
+    "OFL-1.1",
+    "OpenSSL",
+    "PostgreSQL",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "UPL-1.0",
+    "WTFPL",
+    "Zlib",
+}
+
+SPDX_EXCEPTION_IDS = {
+    "Autoconf-exception-2.0",
+    "Autoconf-exception-3.0",
+    "Bison-exception-2.2",
+    "Classpath-exception-2.0",
+    "Font-exception-2.0",
+    "GCC-exception-2.0",
+    "GCC-exception-3.1",
+    "LLVM-exception",
+    "Linux-syscall-note",
 }
 
 
@@ -42,6 +114,73 @@ def licencia(distribucion: metadata.Distribution) -> str:
     return "; ".join(clasificadores) if clasificadores else "No declarada en metadata"
 
 
+def nombre_normalizado(nombre: str) -> str:
+    return re.sub(r"[-_.]+", "-", nombre).lower()
+
+
+def expresion_spdx_valida(expresion: str) -> bool:
+    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9.+-]*|[()]", expresion)
+    if "".join(tokens) != re.sub(r"\s+", "", expresion):
+        return False
+
+    posicion = 0
+
+    def consumir_atomo() -> bool:
+        nonlocal posicion
+        if posicion >= len(tokens):
+            return False
+        token = tokens[posicion]
+        if token == "(":
+            posicion += 1
+            if not consumir_or():
+                return False
+            if posicion >= len(tokens) or tokens[posicion] != ")":
+                return False
+            posicion += 1
+            return True
+        if token in SPDX_LICENSE_IDS:
+            posicion += 1
+            return True
+        return False
+
+    def consumir_with() -> bool:
+        nonlocal posicion
+        agrupado = posicion < len(tokens) and tokens[posicion] == "("
+        if not consumir_atomo():
+            return False
+        if posicion < len(tokens) and tokens[posicion] == "WITH":
+            if (
+                agrupado
+                or posicion + 1 >= len(tokens)
+                or tokens[posicion + 1] not in SPDX_EXCEPTION_IDS
+            ):
+                return False
+            posicion += 2
+        return True
+
+    def consumir_and() -> bool:
+        nonlocal posicion
+        if not consumir_with():
+            return False
+        while posicion < len(tokens) and tokens[posicion] == "AND":
+            posicion += 1
+            if not consumir_with():
+                return False
+        return True
+
+    def consumir_or() -> bool:
+        nonlocal posicion
+        if not consumir_and():
+            return False
+        while posicion < len(tokens) and tokens[posicion] == "OR":
+            posicion += 1
+            if not consumir_and():
+                return False
+        return True
+
+    return consumir_or() and posicion == len(tokens)
+
+
 def obtener_distribuciones() -> list[tuple[str, str, metadata.Distribution]]:
     resultado: list[tuple[str, str, metadata.Distribution]] = []
     vistos: set[str] = set()
@@ -49,7 +188,7 @@ def obtener_distribuciones() -> list[tuple[str, str, metadata.Distribution]]:
         nombre = distribucion.metadata.get("Name", distribucion.name)
         if not nombre:
             continue
-        clave = nombre.lower().replace("_", "-")
+        clave = nombre_normalizado(nombre)
         if clave in EXCLUIDOS or clave in vistos or clave == "yoltech":
             continue
         vistos.add(clave)
@@ -131,7 +270,10 @@ propia licencia, avisos de copyright y obligaciones de redistribución.
 
 def escribir_requisitos_bloqueados(destino: Path) -> int:
     distribuciones = obtener_distribuciones()
-    lineas = [f"{nombre}=={version}\n" for nombre, version, _ in distribuciones]
+    lineas = [
+        f"{nombre_normalizado(nombre)}=={version}\n"
+        for nombre, version, _ in distribuciones
+    ]
     destino.write_text("".join(lineas), encoding="utf-8")
     return len(lineas)
 
@@ -142,7 +284,7 @@ def escribir_sbom(destino: Path) -> int:
     dependencias = []
     for indice, (nombre, version, distribucion) in enumerate(distribuciones, start=1):
         bom_ref = f"requirements-L{indice}"
-        slug = nombre.lower().replace("_", "-")
+        slug = nombre_normalizado(nombre)
         licencia_str = licencia(distribucion)
         comp: dict[str, object] = {
             "bom-ref": bom_ref,
@@ -159,8 +301,10 @@ def escribir_sbom(destino: Path) -> int:
             "type": "library",
             "version": version,
         }
-        if licencia_str and licencia_str != "No declarada en metadata":
+        if expresion_spdx_valida(licencia_str):
             comp["licenses"] = [{"expression": licencia_str}]
+        elif licencia_str and licencia_str != "No declarada en metadata":
+            comp["licenses"] = [{"license": {"name": licencia_str}}]
         componentes.append(comp)
         dependencias.append({"ref": bom_ref})
     dependencias.append({"ref": "root-component"})
@@ -175,7 +319,7 @@ def escribir_sbom(destino: Path) -> int:
             "component": {
                 "bom-ref": "root-component",
                 "name": "yoltech",
-                "version": "0.1.0",
+                "version": metadata.version("yoltech"),
                 "type": "application",
                 "description": "Anonimizador de documentos local enfocado en documentos legales de México.",
                 "licenses": [
@@ -199,7 +343,7 @@ def escribir_sbom(destino: Path) -> int:
             "properties": [
                 {
                     "name": "cdx:reproducible",
-                    "value": "true",
+                    "value": "false",
                 }
             ],
         },

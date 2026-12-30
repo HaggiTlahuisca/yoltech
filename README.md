@@ -56,7 +56,7 @@
 ### Requisitos del sistema
 
 - **Python 3.11 o 3.12** (`requires-python = ">=3.11,<3.13"` en `pyproject.toml`).
-- Dependencias declaradas en `requisitos.txt` (incluyen PyMuPDF, RapidOCR sobre ONNX Runtime, `onnxruntime>=1.32`, `tokenizers==0.23.3`, `pyrxing<0.9.0`, `babel>=2.14`, `numpy<2` y FastAPI).
+- Dependencias declaradas en `requisitos.txt` (incluyen PyMuPDF, RapidOCR sobre ONNX Runtime, `onnxruntime>=1.32,<2`, `tokenizers==0.23.3`, `pyrxing<0.9.0`, `babel>=2.14`, `numpy<2` y FastAPI).
 - No se requiere ningún programa externo (ni Tesseract, ni spaCy, ni modelos de spaCy).
 
 ### Clonado del repositorio
@@ -186,6 +186,7 @@ Los registros diarios de la aplicación se guardan en `~/.yoltech/logs/`. Las ac
 Ejecuta `herramientas/auditar_licencias.py` desde la raíz del repositorio para regenerar el inventario en Markdown, el SBOM en formato CycloneDX 1.6 y el archivo de requisitos bloqueados a partir del entorno Python activo y de `licencias/inventario_licencias.json`:
 
 ```bash
+python -m pip install --no-deps .
 python herramientas/auditar_licencias.py
 ```
 
