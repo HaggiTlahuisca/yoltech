@@ -1,13 +1,13 @@
 annotated-doc==0.0.7
 annotated-types==0.9.0
-anyio==4.16.0
+anyio==4.17.0
 babel==2.19.0
 certifi==2026.11.20
 click==8.5.1
 colorama==0.4.6
 dateparser==1.5.1
 et-xmlfile==2.0.0
-fastapi==0.170.1
+fastapi==0.170.4
 filelock==4.7.0
 flatbuffers==26.12.11
 fsspec==2026.9.0
@@ -26,7 +26,7 @@ markupsafe==3.0.4
 networkx==3.6.1
 numpy==1.26.4
 onnxruntime==1.32.0
-opencv-python-headless==4.11.0.86
+opencv-python==4.11.0.86
 openpyxl==3.1.5
 opentelemetry-api==1.46.2
 packaging==26.4
@@ -47,7 +47,7 @@ python-multipart==0.0.37
 pytz==2026.6
 pyyaml==6.0.5
 rapidocr-onnxruntime==1.4.4
-regex==2026.12.31
+regex==2026.12.32
 shapely==2.2.0
 six==1.17.0
 sse-starlette==5.0.0
@@ -61,5 +61,4 @@ typing-inspection==0.4.5
 typing-extensions==4.16.0
 tzdata==2026.6
 tzlocal==5.4.5
-uv==0.14.0
 uvicorn==0.58.0
